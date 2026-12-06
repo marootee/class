@@ -48,10 +48,11 @@
     /* Christmas: pine green + snow white, with warm gold and berry red accents. */
     body.theme-christmas {
       --bg-base: #08170f;
-      --bg-overlay: radial-gradient(circle at 12% 8%, rgba(230, 57, 70, 0.22), transparent 38%),
-                     radial-gradient(circle at 88% 16%, rgba(244, 201, 93, 0.16), transparent 42%),
-                     radial-gradient(circle at 50% 110%, rgba(16, 185, 129, 0.14), transparent 55%),
-                     linear-gradient(160deg, #0a1c12, #06110c);
+      --bg-overlay: radial-gradient(circle at 8% 6%, rgba(255, 71, 87, 0.38), transparent 40%),
+                     radial-gradient(circle at 90% 12%, rgba(255, 170, 0, 0.30), transparent 44%),
+                     radial-gradient(circle at 50% 110%, rgba(46, 213, 115, 0.26), transparent 55%),
+                     radial-gradient(circle at 72% 82%, rgba(84, 160, 255, 0.14), transparent 45%),
+                     linear-gradient(160deg, #0c2416, #050f09);
       --glass-bg: rgba(16, 38, 26, 0.88);
       --glass-border: rgba(244, 201, 93, 0.34);
       --glass-hover: rgba(26, 55, 38, 0.96);
@@ -69,7 +70,12 @@
     body.theme-christmas .sidebar-header > div::after { content: ' 🎅'; font-size: 15px; }
     body.theme-christmas .new-chat-btn { background: linear-gradient(135deg, #e63946, #b91c2c); border: 1px solid rgba(244, 201, 93, 0.45); }
     body.theme-christmas .btn-primary { background: linear-gradient(135deg, #e63946, #b91c2c); border-color: rgba(244, 201, 93, 0.45); }
-    body.theme-christmas .tool-card, body.theme-christmas .stat-card { border-color: rgba(244, 201, 93, 0.22); }
+    body.theme-christmas .tool-card, body.theme-christmas .stat-card { border-color: rgba(244, 201, 93, 0.45); box-shadow: 0 0 22px rgba(230, 57, 70, 0.14), 0 10px 30px rgba(0, 0, 0, 0.45); position: relative; }
+    body.theme-christmas .stat-card::before { content: '🎁'; position: absolute; top: 10px; right: 14px; font-size: 20px; filter: drop-shadow(0 0 6px rgba(244, 201, 93, 0.9)); }
+    body.theme-christmas .tool-card::before { content: '🎄'; position: absolute; top: 10px; right: 14px; font-size: 20px; filter: drop-shadow(0 0 6px rgba(46, 213, 115, 0.8)); }
+    body.theme-christmas .sidebar-header span { background: linear-gradient(90deg, #f4c95d, #ff8fa3, #f4c95d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    @keyframes xmasGlow { 0%, 100% { box-shadow: 0 0 14px rgba(255, 71, 87, 0.55); } 50% { box-shadow: 0 0 20px rgba(46, 213, 115, 0.65); } }
+    body.theme-christmas .new-chat-btn { animation: xmasGlow 2.2s ease-in-out infinite; }
 
     /* Winter: crisp icy blues and soft white, with a frosted-glass feel. */
     body.theme-winter {
@@ -108,6 +114,11 @@
       to { transform: translate3d(24px, 110vh, 0) rotate(360deg); }
     }
     @media (prefers-reduced-motion: reduce) { #snow-layer { display: none !important; } }
+    #xmas-lights { position: fixed; top: 0; left: 0; right: 0; z-index: 5001; display: none; justify-content: space-evenly; pointer-events: none; padding-top: 5px; }
+    body.theme-christmas #xmas-lights { display: flex; }
+    .xmas-bulb { width: 10px; height: 14px; border-radius: 50%; animation: bulb-twinkle 1s ease-in-out infinite alternate; }
+    @keyframes bulb-twinkle { from { opacity: .3; filter: brightness(.55); } to { opacity: 1; filter: brightness(1.6); } }
+    @media (prefers-reduced-motion: reduce) { #xmas-lights { display: none !important; } }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); -webkit-tap-highlight-color: transparent; }
     body { background-color: var(--bg-base); color: var(--text-main); height: 100vh; height: 100dvh; display: flex; overflow: hidden; position: relative; transition: background var(--transition-smooth), color var(--transition-smooth); }
@@ -213,9 +224,11 @@
     .social-container { max-width: 800px; margin: 0 auto; width: 100%; }
     .users-section { margin-bottom: 30px; }
     .users-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
-    .users-row { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
-    .users-row::-webkit-scrollbar { display: none; }
-    .user-badge { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 65px; cursor: pointer; }
+    .users-row { display: flex; gap: 15px; overflow-x: auto; overflow-y: hidden; padding: 4px 2px 10px; scrollbar-width: thin; scrollbar-color: var(--primary) transparent; cursor: grab; }
+    .users-row::-webkit-scrollbar { height: 6px; }
+    .users-row::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 99px; }
+    .users-row::-webkit-scrollbar-track { background: rgba(127, 127, 127, .15); border-radius: 99px; }
+    .user-badge { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 65px; flex-shrink: 0; cursor: pointer; }
     .user-badge .avatar-wrap { position: relative; width: 60px; height: 60px; }
     .user-badge .avatar { width: 100%; height: 100%; font-size: 28px; border: 2px solid transparent; }
     .user-badge.online .avatar { border-color: var(--primary); }
@@ -426,9 +439,9 @@
     }
   </style>
 </head>
-<body class="theme-official">
+<body class="theme-christmas">
   <script>
-    try { document.body.className = localStorage.getItem('nova_theme') || 'theme-official'; } catch (e) {}
+    try { document.body.className = localStorage.getItem('nova_theme') || 'theme-christmas'; } catch (e) {}
   </script>
 
   <!-- AUTH OVERLAY -->
@@ -499,6 +512,7 @@
 
   <canvas id="nanobot-canvas"></canvas>
   <div id="snow-layer" aria-hidden="true"></div>
+  <div id="xmas-lights" aria-hidden="true"></div>
   <div id="toast-container"></div>
 
   <!-- SIDEBAR (Desktop Only) -->
@@ -751,7 +765,7 @@
         tasks: [], planner: {},
         timer: { interval: null, timeLeft: 1500, isRunning: false },
         chat: { history: [], mode: 'text', isGenerating: false },
-        theme: localStorage.getItem("nova_theme") || "theme-official"
+        theme: localStorage.getItem("nova_theme") || "theme-christmas"
       };
 
       // SHARED RUNTIME STATE
@@ -782,116 +796,40 @@
       }
 
       // ============================================================
-      // FREE AI - no API key, no signup, no login required.
-      // Tries several free providers and falls back automatically.
+      // AI via Puter.js - free, no API key, no extra login.
+      // Puter handles chat; if it hiccups we retry once automatically.
       // ============================================================
-      const AI_PROVIDERS = [
-        { name: 'Free AI', url: 'https://api.apiaifree.com/v1/chat/completions', model: 'free-ai' },
-        { name: 'Free AI 2', url: 'https://api.keyapiaifree.com/v1/chat/completions', model: 'free-ai' },
-        { name: 'Pollinations', url: 'https://text.pollinations.ai/openai', model: 'openai-fast', pollinations: true },
-        { name: 'Pollinations Direct', direct: true }
-      ];
-      const AI_TIMEOUT = 14000;
-
       function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
 
-      function extractAIText(data) {
-        const content = data?.choices?.[0]?.message?.content;
-        if (Array.isArray(content)) return content.map(part => part?.text || '').join('');
-        return content || '';
-      }
-
-      function buildDirectPrompt(messages) {
-        const system = messages.filter(m => m.role === 'system').map(m => m.content).join('\n');
-        const recent = messages.filter(m => m.role !== 'system').slice(-6)
-          .map(m => `${m.role === 'assistant' ? 'Assistant' : 'Student'}: ${m.content}`).join('\n');
-        return `${system}\n\n${recent}\nAssistant:`;
-      }
-
-      async function fetchAITimeout(url, options) {
-        if (typeof AbortController === 'undefined') return fetch(url, options);
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), AI_TIMEOUT);
-        try {
-          return await fetch(url, { ...options, signal: controller.signal });
-        } finally {
-          clearTimeout(timer);
+      function extractAIText(response) {
+        if (!response) return '';
+        const msg = response.message;
+        if (msg && msg.content != null) {
+          const c = msg.content;
+          if (typeof c === 'string') return c;
+          if (Array.isArray(c)) return c.map(part => part?.text || '').join('');
         }
-      }
-
-      async function requestAI(provider, messages, options) {
-        let url = provider.url;
-        let init;
-        if (provider.direct) {
-          const prompt = buildDirectPrompt(messages) + (options.json ? '\nReturn only valid JSON.' : '');
-          url = 'https://text.pollinations.ai/' + encodeURIComponent(prompt) + '?model=openai-fast&private=true';
-          init = { method: 'GET', headers: { 'Accept': 'text/plain' } };
-        } else {
-          const body = { model: provider.model, messages };
-          if (provider.pollinations) {
-            body.private = true;
-          } else {
-            body.max_tokens = options.maxTokens || 1200;
-            body.temperature = options.temperature ?? 0.6;
-            if (options.json) body.response_format = { type: 'json_object' };
-          }
-          init = {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body)
-          };
-        }
-
-        let res = await fetchAITimeout(url, init);
-        if (res.status === 429) {
-          const wait = Math.min(Number(res.headers.get('retry-after')) || 1, 2);
-          await sleep(wait * 1000 + 200);
-          res = await fetchAITimeout(url, init);
-        }
-        if (!res.ok) throw new Error(`${provider.name} HTTP ${res.status}`);
-
-        if (provider.direct) {
-          const text = (await res.text()).trim();
-          if (!text) throw new Error(`${provider.name} returned an empty reply`);
-          return text;
-        }
-        const data = await res.json();
-        const text = extractAIText(data);
-        if (!text) throw new Error(`${provider.name} returned an empty reply`);
-        return text;
-      }
-
-      function firstSuccess(promises) {
-        return new Promise((resolve, reject) => {
-          let pending = promises.length;
-          const errors = [];
-          if (!pending) return reject(new Error('No AI provider available'));
-          promises.forEach((promise, index) => {
-            promise.then(resolve).catch(err => {
-              errors[index] = err;
-              if (--pending === 0) reject(errors[0] || new Error('All AI providers failed'));
-            });
-          });
-        });
+        if (typeof response === 'string') return response;
+        if (response.text) return String(response.text);
+        const s = String(response);
+        return s === '[object Object]' ? '' : s;
       }
 
       async function aiChat(messages, options = {}) {
-        // Ask two independent providers at the same time. The fastest
-        // successful reply wins, so a single rate-limited service no longer
-        // makes the whole chat say "busy".
-        const groups = [
-          [AI_PROVIDERS[0], AI_PROVIDERS[1]],
-          [AI_PROVIDERS[2], AI_PROVIDERS[3]]
-        ];
+        if (typeof puter === 'undefined' || !puter.ai) throw new Error('AI library not loaded yet. Try again in a second.');
         let lastError = null;
-        for (const group of groups) {
+        const attempts = [{}, { model: 'gpt-4o-mini' }];
+        for (const opts of attempts) {
           try {
-            return await firstSuccess(group.map(provider => requestAI(provider, messages, options)));
+            const response = opts.model ? await puter.ai.chat(messages, opts) : await puter.ai.chat(messages);
+            const text = extractAIText(response);
+            if (text && text.trim()) return text;
+            lastError = new Error('AI returned an empty reply');
           } catch (err) {
             lastError = err;
           }
         }
-        throw lastError || new Error('All free AI providers are busy. Please try again.');
+        throw lastError || new Error('AI is busy right now. Please try again.');
       }
 
       // Ask for JSON and parse it even if the model wraps it in text or an object.
@@ -937,71 +875,12 @@
         return [];
       }
 
-      function aiImageUrl(prompt) {
-        const seed = Math.floor(Math.random() * 1e9);
-        return `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=1024&nologo=true&seed=${seed}`;
-      }
-
-      // Fallback image generator 1: AI Horde (free, anonymous, no key).
-      // Pollinations allows only 1 image / 45s per IP, so this is the
-      // service that keeps images working when Pollinations says "busy".
-      async function aiImageHorde(prompt) {
-        const headers = {
-          'Content-Type': 'application/json',
-          'apikey': '0000000000',
-          'Client-Agent': 'nova-class:1.0:marootee'
-        };
-        const submit = await fetch('https://aihorde.net/api/v2/generate/async', {
-          method: 'POST',
-          headers,
-          body: JSON.stringify({
-            prompt,
-            params: { width: 512, height: 512, steps: 20, n: 1, sampler_name: 'k_euler' },
-            models: ['Dreamshaper'],
-            nsfw: false,
-            censor_nsfw: true,
-            trusted_workers: false,
-            slow_workers: true,
-            r2: true
-          })
-        });
-        if (!submit.ok) throw new Error('Image service busy');
-        const job = await submit.json();
-        if (!job.id) throw new Error('Image service busy');
-
-        for (let i = 0; i < 24; i++) {
-          await sleep(3000);
-          const checkRes = await fetch(`https://aihorde.net/api/v2/generate/check/${job.id}`, { headers });
-          if (!checkRes.ok) continue;
-          const check = await checkRes.json();
-          if (check.faulted) throw new Error('Image service busy');
-          if (check.done) {
-            const statusRes = await fetch(`https://aihorde.net/api/v2/generate/status/${job.id}`, { headers });
-            const status = await statusRes.json();
-            const generation = status.generations?.[0];
-            if (generation?.img && !generation.censored) return generation.img;
-            throw new Error('Image was blocked');
-          }
-        }
-        throw new Error('Image timed out');
-      }
-
-      // Fallback image generator 2: Hugging Face FLUX.1-schnell.
-      async function aiImageFallback(prompt) {
-        const base = 'https://black-forest-labs-flux-1-schnell.hf.space/gradio_api/call/infer';
-        const submit = await fetch(base, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ data: [prompt, Math.floor(Math.random() * 1e9), true, 768, 768, 4] })
-        });
-        if (!submit.ok) throw new Error('Image service busy');
-        const { event_id } = await submit.json();
-        const stream = await fetch(`${base}/${event_id}`);
-        if (!stream.ok) throw new Error('Image service busy');
-        const text = await stream.text();
-        const match = text.match(/"url":\s*"([^"]+)"/);
-        if (!match) throw new Error('No image returned');
-        return match[1].replace(/\\u0026/g, '&');
+      // Images via Puter.js (free, no key).
+      async function aiImage(prompt) {
+        const el = await puter.ai.txt2img(prompt);
+        const url = el && el.src ? el.src : el;
+        if (!url) throw new Error('No image returned');
+        return url;
       }
 
       async function generateBackupImage(img) {
@@ -1017,20 +896,13 @@
           parent.appendChild(status);
         }
         img.style.display = 'none';
-        status.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div><p>Creating your image with a backup service… this can take up to a minute.</p>';
+        status.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div><p>Creating your image… this can take a few seconds.</p>';
 
         let url = null;
         try {
-          const imageElement = await puter.ai.txt2img(prompt);
-          url = imageElement.src || imageElement;
+          url = await aiImage(prompt);
         } catch (err) {
-          console.warn('Puter AI fallback failed, trying Horde', err);
-          try {
-            url = await aiImageHorde(prompt);
-          } catch (err2) {
-            console.warn('AI Horde image failed, trying FLUX', err2);
-            try { url = await aiImageFallback(prompt); } catch (err3) { console.warn('FLUX image failed', err3); }
-          }
+          console.warn('Puter image failed', err);
         }
 
         if (!url) {
@@ -1731,16 +1603,56 @@
         }
       }
 
+      const xmasLights = document.getElementById('xmas-lights');
+      function makeLights() {
+        if (!xmasLights || xmasLights.children.length) return;
+        const colors = ['#ff4757', '#f4c95d', '#2ed573', '#54a0ff', '#ff6b81', '#ffa502'];
+        const count = Math.max(10, Math.floor(window.innerWidth / 55));
+        for (let i = 0; i < count; i++) {
+          const bulb = document.createElement('span');
+          bulb.className = 'xmas-bulb';
+          bulb.style.background = colors[i % colors.length];
+          bulb.style.boxShadow = `0 0 10px ${colors[i % colors.length]}`;
+          bulb.style.animationDelay = (Math.random() * 1).toFixed(2) + 's';
+          xmasLights.appendChild(bulb);
+        }
+      }
+
       function applyTheme(theme) {
         document.body.className = theme;
         localStorage.setItem("nova_theme", theme);
         particleColor = getComputedStyle(document.body).getPropertyValue('--primary').trim() || '#10b981';
         if ((theme === 'theme-christmas' || theme === 'theme-winter') && !snowLayer.children.length) makeSnow();
+        if (theme === 'theme-christmas') makeLights();
       }
 
       window.addEventListener('resize', () => {
         if (document.body.classList.contains('theme-christmas') || document.body.classList.contains('theme-winter')) makeSnow();
       });
+
+      // Social people row: mouse-wheel horizontal scroll + drag on PC.
+      const usersRow = document.getElementById('users-row');
+      if (usersRow) {
+        usersRow.addEventListener('wheel', (e) => {
+          if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+          const max = usersRow.scrollWidth - usersRow.clientWidth;
+          if (max <= 0) return;
+          const next = usersRow.scrollLeft + e.deltaY;
+          if (next < 0 || next > max) return;
+          usersRow.scrollLeft = next;
+          e.preventDefault();
+        }, { passive: false });
+        let dragDown = false, dragStartX = 0, dragStartLeft = 0, dragged = false;
+        usersRow.addEventListener('pointerdown', (e) => { dragDown = true; dragged = false; dragStartX = e.clientX; dragStartLeft = usersRow.scrollLeft; });
+        window.addEventListener('pointermove', (e) => {
+          if (!dragDown) return;
+          const dx = e.clientX - dragStartX;
+          if (Math.abs(dx) > 6) dragged = true;
+          usersRow.scrollLeft = dragStartLeft - dx;
+        });
+        window.addEventListener('pointerup', () => { dragDown = false; });
+        usersRow.addEventListener('click', (e) => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+      }
 
       document.querySelectorAll('.theme-btn').forEach(btn => {
         btn.addEventListener('click', (e) => applyTheme(e.currentTarget.dataset.theme));
@@ -1851,14 +1763,7 @@
 
         try {
           if (state.chat.mode === 'image') {
-            let imageUrl = '';
-            try {
-              const imageElement = await puter.ai.txt2img(text);
-              imageUrl = imageElement.src || imageElement;
-            } catch (err) {
-              console.warn('Puter AI failed, falling back to Pollinations', err);
-              imageUrl = aiImageUrl(text);
-            }
+            const imageUrl = await aiImage(text);
             typingDiv.remove();
             addMessageToUI('ai', `Here is the visual for: "${text}"`, true, imageUrl, text);
           } else {
@@ -1879,10 +1784,11 @@
           }
           typingDiv.remove();
           if (state.chat.mode === 'text') {
-            addMessageToUI('ai', "⚠️ AI is busy right now. The free services are getting a lot of requests. Tap Try again, or wait a few seconds.");
+            addMessageToUI('ai', "⚠️ AI is busy right now. Tap Try again, or wait a few seconds.");
             addTextRetryButton(text);
           } else {
-            addMessageToUI('ai', "⚠️ I could not start the image. Please try again.");
+            addMessageToUI('ai', "⚠️ I could not start the image. Tap Try again.");
+            addTextRetryButton(text);
           }
         } finally {
           state.chat.isGenerating = false; document.getElementById('send-btn').disabled = false;
