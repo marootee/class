@@ -7,6 +7,7 @@
 
   <!-- Core Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://js.puter.com/v2/"></script>
   
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&family=Bangers&family=Caveat:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
@@ -43,6 +44,70 @@
     body.theme-ocean { --bg-base: #021a30; --bg-overlay: rgba(2, 26, 48, 0.8); --glass-bg: rgba(4, 40, 70, 0.8); --glass-border: rgba(6, 182, 212, 0.4); --glass-hover: rgba(8, 60, 100, 0.9); --primary: #06b6d4; --primary-hover: #0891b2; --text-main: #ecfeff; --text-muted: #67e8f9; --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6); }
     body.theme-sunset { --bg-base: #1c0808; --bg-overlay: rgba(28, 8, 8, 0.8); --glass-bg: rgba(50, 15, 15, 0.8); --glass-border: rgba(249, 115, 22, 0.4); --glass-hover: rgba(80, 25, 25, 0.9); --primary: #f97316; --primary-hover: #ea580c; --text-main: #fff7ed; --text-muted: #fdba74; --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6); }
     body.theme-natural { --bg-base: #eef7ec; --bg-overlay: transparent; --glass-bg: #ffffff; --glass-border: #cfe3c9; --glass-hover: #e3f2df; --primary: #2e7d32; --primary-hover: #1b5e20; --text-main: #1b3a1f; --text-muted: #5b7a5e; --border-width: 1px; --shadow: 0 6px 18px rgba(27, 58, 31, 0.12); }
+
+    /* Christmas: pine green + snow white, with warm gold and berry red accents. */
+    body.theme-christmas {
+      --bg-base: #08170f;
+      --bg-overlay: radial-gradient(circle at 12% 8%, rgba(230, 57, 70, 0.22), transparent 38%),
+                     radial-gradient(circle at 88% 16%, rgba(244, 201, 93, 0.16), transparent 42%),
+                     radial-gradient(circle at 50% 110%, rgba(16, 185, 129, 0.14), transparent 55%),
+                     linear-gradient(160deg, #0a1c12, #06110c);
+      --glass-bg: rgba(16, 38, 26, 0.88);
+      --glass-border: rgba(244, 201, 93, 0.34);
+      --glass-hover: rgba(26, 55, 38, 0.96);
+      --primary: #e63946;
+      --primary-hover: #c92a36;
+      --text-main: #fff9ec;
+      --text-muted: #e6d7ae;
+      --border-width: 1px;
+      --shadow: 0 10px 34px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(244, 201, 93, 0.05);
+    }
+    body.theme-christmas .dash-header { color: #f4c95d; }
+    body.theme-christmas .dash-header::after { content: ' 🎄'; }
+    body.theme-christmas .stat-value { color: #f4c95d; }
+    body.theme-christmas .sidebar-header span { color: #f4c95d; }
+    body.theme-christmas .sidebar-header > div::after { content: ' 🎅'; font-size: 15px; }
+    body.theme-christmas .new-chat-btn { background: linear-gradient(135deg, #e63946, #b91c2c); border: 1px solid rgba(244, 201, 93, 0.45); }
+    body.theme-christmas .btn-primary { background: linear-gradient(135deg, #e63946, #b91c2c); border-color: rgba(244, 201, 93, 0.45); }
+    body.theme-christmas .tool-card, body.theme-christmas .stat-card { border-color: rgba(244, 201, 93, 0.22); }
+
+    /* Winter: crisp icy blues and soft white, with a frosted-glass feel. */
+    body.theme-winter {
+      --bg-base: #eaf4ff;
+      --bg-overlay: radial-gradient(circle at 18% -5%, rgba(255, 255, 255, 0.95), transparent 46%),
+                     radial-gradient(circle at 85% 12%, rgba(147, 197, 253, 0.35), transparent 42%),
+                     linear-gradient(180deg, #eef7ff, #d8eaff);
+      --glass-bg: rgba(255, 255, 255, 0.84);
+      --glass-border: #bcd8f7;
+      --glass-hover: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text-main: #0b2545;
+      --text-muted: #5b7fa6;
+      --border-width: 1px;
+      --shadow: 0 10px 30px rgba(37, 99, 235, 0.13);
+    }
+    body.theme-winter .dash-header { color: #0b2545; }
+    body.theme-winter .dash-header::after { content: ' ❄️'; }
+    body.theme-winter .sidebar-header span { color: #2563eb; }
+    body.theme-winter .tool-card, body.theme-winter .stat-card { border-color: #c9def5; }
+
+    /* Snowfall overlay (only on the two festive themes). */
+    #snow-layer { position: fixed; inset: 0; z-index: 5000; pointer-events: none; overflow: hidden; display: none; }
+    body.theme-christmas #snow-layer, body.theme-winter #snow-layer { display: block; }
+    .snowflake {
+      position: absolute; top: -8vh; color: #ffffff; line-height: 1;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.65);
+      animation-name: snow-fall; animation-timing-function: linear; animation-iteration-count: infinite;
+      will-change: transform;
+    }
+    body.theme-christmas .snowflake:nth-child(4n) { color: #f4c95d; }
+    body.theme-winter .snowflake { color: #ffffff; text-shadow: 0 0 7px rgba(37, 99, 235, 0.28); }
+    @keyframes snow-fall {
+      from { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+      to { transform: translate3d(24px, 110vh, 0) rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) { #snow-layer { display: none !important; } }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); -webkit-tap-highlight-color: transparent; }
     body { background-color: var(--bg-base); color: var(--text-main); height: 100vh; height: 100dvh; display: flex; overflow: hidden; position: relative; transition: background var(--transition-smooth), color var(--transition-smooth); }
@@ -245,6 +310,10 @@
     .typing-dots span { display: inline-block; width: 8px; height: 8px; background: var(--primary); border-radius: 50%; margin-right: 6px; animation: bounce 1.4s infinite both; }
     @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
 
+    .image-status { margin-top: 12px; padding: 14px; border: 1px dashed var(--glass-border); border-radius: var(--radius-md); background: var(--glass-bg); text-align: center; font-size: 13px; color: var(--text-muted); }
+    .image-status p { margin: 8px 0 0; }
+    .image-status .btn { margin: 12px auto 0; }
+
     /* ==========================================================================
        MOTIVATION, LEADERBOARD & EXTRAS
        ========================================================================== */
@@ -409,6 +478,8 @@
         <div class="mobile-theme-btn" data-theme="theme-cyberpunk" title="Cyberpunk">🤖</div>
         <div class="mobile-theme-btn" data-theme="theme-ocean" title="Ocean">🌊</div>
         <div class="mobile-theme-btn" data-theme="theme-sunset" title="Sunset">🌅</div>
+        <div class="mobile-theme-btn" data-theme="theme-christmas" title="Christmas">🎄</div>
+        <div class="mobile-theme-btn" data-theme="theme-winter" title="Winter">❄️</div>
       </div>
 
       <div class="profile-actions">
@@ -427,6 +498,7 @@
   <div class="mobile-back-btn" id="mobile-back-btn">← Back</div>
 
   <canvas id="nanobot-canvas"></canvas>
+  <div id="snow-layer" aria-hidden="true"></div>
   <div id="toast-container"></div>
 
   <!-- SIDEBAR (Desktop Only) -->
@@ -455,6 +527,8 @@
       <button class="theme-btn" data-theme="theme-cyberpunk" title="Cyberpunk">🤖</button>
       <button class="theme-btn" data-theme="theme-ocean" title="Ocean">🌊</button>
       <button class="theme-btn" data-theme="theme-sunset" title="Sunset">🌅</button>
+      <button class="theme-btn" data-theme="theme-christmas" title="Christmas">🎄</button>
+      <button class="theme-btn" data-theme="theme-winter" title="Winter">❄️</button>
     </div>
     <div class="sidebar-footer" onclick="openProfileModal()">
       <div class="avatar" id="sidebar-avatar">🦊</div>
@@ -714,8 +788,10 @@
       const AI_PROVIDERS = [
         { name: 'Free AI', url: 'https://api.apiaifree.com/v1/chat/completions', model: 'free-ai' },
         { name: 'Free AI 2', url: 'https://api.keyapiaifree.com/v1/chat/completions', model: 'free-ai' },
-        { name: 'Pollinations', url: 'https://text.pollinations.ai/openai', model: 'openai', pollinations: true }
+        { name: 'Pollinations', url: 'https://text.pollinations.ai/openai', model: 'openai-fast', pollinations: true },
+        { name: 'Pollinations Direct', direct: true }
       ];
+      const AI_TIMEOUT = 14000;
 
       function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
 
@@ -725,34 +801,94 @@
         return content || '';
       }
 
+      function buildDirectPrompt(messages) {
+        const system = messages.filter(m => m.role === 'system').map(m => m.content).join('\n');
+        const recent = messages.filter(m => m.role !== 'system').slice(-6)
+          .map(m => `${m.role === 'assistant' ? 'Assistant' : 'Student'}: ${m.content}`).join('\n');
+        return `${system}\n\n${recent}\nAssistant:`;
+      }
+
+      async function fetchAITimeout(url, options) {
+        if (typeof AbortController === 'undefined') return fetch(url, options);
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), AI_TIMEOUT);
+        try {
+          return await fetch(url, { ...options, signal: controller.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function requestAI(provider, messages, options) {
+        let url = provider.url;
+        let init;
+        if (provider.direct) {
+          const prompt = buildDirectPrompt(messages) + (options.json ? '\nReturn only valid JSON.' : '');
+          url = 'https://text.pollinations.ai/' + encodeURIComponent(prompt) + '?model=openai-fast&private=true';
+          init = { method: 'GET', headers: { 'Accept': 'text/plain' } };
+        } else {
+          const body = { model: provider.model, messages };
+          if (provider.pollinations) {
+            body.private = true;
+          } else {
+            body.max_tokens = options.maxTokens || 1200;
+            body.temperature = options.temperature ?? 0.6;
+            if (options.json) body.response_format = { type: 'json_object' };
+          }
+          init = {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+          };
+        }
+
+        let res = await fetchAITimeout(url, init);
+        if (res.status === 429) {
+          const wait = Math.min(Number(res.headers.get('retry-after')) || 1, 2);
+          await sleep(wait * 1000 + 200);
+          res = await fetchAITimeout(url, init);
+        }
+        if (!res.ok) throw new Error(`${provider.name} HTTP ${res.status}`);
+
+        if (provider.direct) {
+          const text = (await res.text()).trim();
+          if (!text) throw new Error(`${provider.name} returned an empty reply`);
+          return text;
+        }
+        const data = await res.json();
+        const text = extractAIText(data);
+        if (!text) throw new Error(`${provider.name} returned an empty reply`);
+        return text;
+      }
+
+      function firstSuccess(promises) {
+        return new Promise((resolve, reject) => {
+          let pending = promises.length;
+          const errors = [];
+          if (!pending) return reject(new Error('No AI provider available'));
+          promises.forEach((promise, index) => {
+            promise.then(resolve).catch(err => {
+              errors[index] = err;
+              if (--pending === 0) reject(errors[0] || new Error('All AI providers failed'));
+            });
+          });
+        });
+      }
+
       async function aiChat(messages, options = {}) {
+        // Ask two independent providers at the same time. The fastest
+        // successful reply wins, so a single rate-limited service no longer
+        // makes the whole chat say "busy".
+        const groups = [
+          [AI_PROVIDERS[0], AI_PROVIDERS[1]],
+          [AI_PROVIDERS[2], AI_PROVIDERS[3]]
+        ];
         let lastError = null;
-        for (const provider of AI_PROVIDERS) {
-          const attempts = provider.pollinations ? 2 : 3;
-          for (let attempt = 0; attempt < attempts; attempt++) {
-            try {
-              const body = { model: provider.model, messages };
-              if (provider.pollinations) {
-                body.private = true;
-              } else {
-                body.max_tokens = options.maxTokens || 1200;
-                body.temperature = options.temperature ?? 0.6;
-                if (options.json) body.response_format = { type: 'json_object' };
-              }
-              const res = await fetch(provider.url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(body)
-              });
-              if (!res.ok) throw new Error(`${provider.name} HTTP ${res.status}`);
-              const data = await res.json();
-              const text = extractAIText(data);
-              if (!text) throw new Error(`${provider.name} returned an empty reply`);
-              return text;
-            } catch (err) {
-              lastError = err;
-              if (attempt < attempts - 1) await sleep(1200 + attempt * 1500);
-            }
+        for (const group of groups) {
+          try {
+            return await firstSuccess(group.map(provider => requestAI(provider, messages, options)));
+          } catch (err) {
+            lastError = err;
           }
         }
         throw lastError || new Error('All free AI providers are busy. Please try again.');
@@ -806,7 +942,51 @@
         return `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=1024&nologo=true&seed=${seed}`;
       }
 
-      // Fallback image generator: Hugging Face FLUX.1-schnell (free, no key).
+      // Fallback image generator 1: AI Horde (free, anonymous, no key).
+      // Pollinations allows only 1 image / 45s per IP, so this is the
+      // service that keeps images working when Pollinations says "busy".
+      async function aiImageHorde(prompt) {
+        const headers = {
+          'Content-Type': 'application/json',
+          'apikey': '0000000000',
+          'Client-Agent': 'nova-class:1.0:marootee'
+        };
+        const submit = await fetch('https://aihorde.net/api/v2/generate/async', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            prompt,
+            params: { width: 512, height: 512, steps: 20, n: 1, sampler_name: 'k_euler' },
+            models: ['Dreamshaper'],
+            nsfw: false,
+            censor_nsfw: true,
+            trusted_workers: false,
+            slow_workers: true,
+            r2: true
+          })
+        });
+        if (!submit.ok) throw new Error('Image service busy');
+        const job = await submit.json();
+        if (!job.id) throw new Error('Image service busy');
+
+        for (let i = 0; i < 24; i++) {
+          await sleep(3000);
+          const checkRes = await fetch(`https://aihorde.net/api/v2/generate/check/${job.id}`, { headers });
+          if (!checkRes.ok) continue;
+          const check = await checkRes.json();
+          if (check.faulted) throw new Error('Image service busy');
+          if (check.done) {
+            const statusRes = await fetch(`https://aihorde.net/api/v2/generate/status/${job.id}`, { headers });
+            const status = await statusRes.json();
+            const generation = status.generations?.[0];
+            if (generation?.img && !generation.censored) return generation.img;
+            throw new Error('Image was blocked');
+          }
+        }
+        throw new Error('Image timed out');
+      }
+
+      // Fallback image generator 2: Hugging Face FLUX.1-schnell.
       async function aiImageFallback(prompt) {
         const base = 'https://black-forest-labs-flux-1-schnell.hf.space/gradio_api/call/infer';
         const submit = await fetch(base, {
@@ -824,24 +1004,61 @@
         return match[1].replace(/\\u0026/g, '&');
       }
 
-      window.handleImageError = async function(img) {
-        if (!img || img.dataset.retried === '1') return;
-        img.dataset.retried = '1';
-        img.onerror = null;
+      async function generateBackupImage(img) {
+        if (!img) return;
         const prompt = img.dataset.prompt || '';
-        img.alt = 'Generating image...';
-        img.style.opacity = '0.5';
+        const parent = img.parentElement;
+        if (!parent) return;
+
+        let status = parent.querySelector('.image-status');
+        if (!status) {
+          status = document.createElement('div');
+          status.className = 'image-status';
+          parent.appendChild(status);
+        }
+        img.style.display = 'none';
+        status.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div><p>Creating your image with a backup service… this can take up to a minute.</p>';
+
+        let url = null;
         try {
-          const url = await aiImageFallback(prompt);
-          img.src = url;
-          img.style.opacity = '1';
+          const imageElement = await puter.ai.txt2img(prompt);
+          url = imageElement.src || imageElement;
         } catch (err) {
-          console.error(err);
-          img.style.display = 'none';
-          const note = document.createElement('div');
-          note.className = 'empty-note';
-          note.textContent = 'Image service is busy. Please try again.';
-          if (img.parentElement) img.parentElement.appendChild(note);
+          console.warn('Puter AI fallback failed, trying Horde', err);
+          try {
+            url = await aiImageHorde(prompt);
+          } catch (err2) {
+            console.warn('AI Horde image failed, trying FLUX', err2);
+            try { url = await aiImageFallback(prompt); } catch (err3) { console.warn('FLUX image failed', err3); }
+          }
+        }
+
+        if (!url) {
+          status.innerHTML = '<p>⚠️ Image service is busy right now.</p><button class="btn btn-secondary" onclick="retryImage(this)">🔄 Try again</button>';
+          return;
+        }
+
+        img.src = url;
+        img.style.display = 'block';
+        img.style.opacity = '1';
+        img.dataset.busy = '0';
+        status.remove();
+      }
+
+      window.handleImageError = function(img) {
+        if (!img || img.dataset.busy === '1') return;
+        img.dataset.busy = '1';
+        img.onerror = null;
+        generateBackupImage(img);
+      };
+
+      window.retryImage = function(btn) {
+        const status = btn.closest('.image-status');
+        const parent = status ? status.parentElement : null;
+        const img = parent ? parent.querySelector('.ai-image') : null;
+        if (img) {
+          img.dataset.busy = '0';
+          generateBackupImage(img);
         }
       };
 
@@ -1496,11 +1713,34 @@
       });
 
       // THEME SWITCHER
+      const snowLayer = document.getElementById('snow-layer');
+      function makeSnow() {
+        if (!snowLayer) return;
+        const count = window.innerWidth < 768 ? 20 : 34;
+        snowLayer.innerHTML = '';
+        for (let i = 0; i < count; i++) {
+          const flake = document.createElement('span');
+          flake.className = 'snowflake';
+          flake.textContent = ['❄', '❅', '❆', '•'][i % 4];
+          flake.style.left = (Math.random() * 100).toFixed(2) + '%';
+          flake.style.fontSize = (8 + Math.random() * 12).toFixed(1) + 'px';
+          flake.style.animationDuration = (7 + Math.random() * 9).toFixed(1) + 's';
+          flake.style.animationDelay = (-Math.random() * 16).toFixed(1) + 's';
+          flake.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+          snowLayer.appendChild(flake);
+        }
+      }
+
       function applyTheme(theme) {
         document.body.className = theme;
         localStorage.setItem("nova_theme", theme);
         particleColor = getComputedStyle(document.body).getPropertyValue('--primary').trim() || '#10b981';
+        if ((theme === 'theme-christmas' || theme === 'theme-winter') && !snowLayer.children.length) makeSnow();
       }
+
+      window.addEventListener('resize', () => {
+        if (document.body.classList.contains('theme-christmas') || document.body.classList.contains('theme-winter')) makeSnow();
+      });
 
       document.querySelectorAll('.theme-btn').forEach(btn => {
         btn.addEventListener('click', (e) => applyTheme(e.currentTarget.dataset.theme));
@@ -1537,6 +1777,25 @@
         }
         container.appendChild(msgDiv);
         document.getElementById('chat-container').scrollTop = document.getElementById('chat-container').scrollHeight;
+      }
+
+      function addTextRetryButton(prompt) {
+        const messages = document.querySelectorAll('#chat-inner .message');
+        if (!messages.length) return;
+        const content = messages[messages.length - 1].querySelector('.msg-content');
+        if (!content) return;
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-secondary';
+        btn.style.marginTop = '12px';
+        btn.textContent = '🔄 Try again';
+        btn.addEventListener('click', () => {
+          btn.disabled = true;
+          const input = document.getElementById('chat-input');
+          input.value = prompt;
+          input.style.height = 'auto';
+          document.getElementById('send-btn').click();
+        });
+        content.appendChild(btn);
       }
 
       document.getElementById('chat-inner').addEventListener('click', async (e) => {
@@ -1592,7 +1851,14 @@
 
         try {
           if (state.chat.mode === 'image') {
-            const imageUrl = aiImageUrl(text);
+            let imageUrl = '';
+            try {
+              const imageElement = await puter.ai.txt2img(text);
+              imageUrl = imageElement.src || imageElement;
+            } catch (err) {
+              console.warn('Puter AI failed, falling back to Pollinations', err);
+              imageUrl = aiImageUrl(text);
+            }
             typingDiv.remove();
             addMessageToUI('ai', `Here is the visual for: "${text}"`, true, imageUrl, text);
           } else {
@@ -1612,7 +1878,12 @@
             state.chat.history.pop();
           }
           typingDiv.remove();
-          addMessageToUI('ai', "⚠️ AI is busy right now. Please try again in a few seconds.");
+          if (state.chat.mode === 'text') {
+            addMessageToUI('ai', "⚠️ AI is busy right now. The free services are getting a lot of requests. Tap Try again, or wait a few seconds.");
+            addTextRetryButton(text);
+          } else {
+            addMessageToUI('ai', "⚠️ I could not start the image. Please try again.");
+          }
         } finally {
           state.chat.isGenerating = false; document.getElementById('send-btn').disabled = false;
         }
@@ -1885,6 +2156,7 @@
       loadLeaderboard();
       if (state.theme) document.body.className = state.theme;
       particleColor = getComputedStyle(document.body).getPropertyValue('--primary').trim() || '#10b981';
+      if (document.body.classList.contains('theme-christmas') || document.body.classList.contains('theme-winter')) makeSnow();
 
       // Background Animation
       const canvas = document.getElementById('nanobot-canvas');
