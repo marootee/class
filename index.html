@@ -1188,6 +1188,14 @@
         switchScreen('social-screen', document.querySelector('.nav-item[data-target="social-screen"]'));
         loadSocialFeed();
       }
+      async function showDeviceNotification(title, body, tag) {
+        if (!('Notification' in window) || Notification.permission !== 'granted') return;
+        try {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg) { await reg.showNotification(title, { body, tag }); return; }
+        } catch (err) { }
+        try { new Notification(title, { body, tag }); } catch (err) { }
+      }
       async function showPostNotification(post) {
         let author = { name: 'A student', avatar: '👤' };
         try {
@@ -1204,12 +1212,7 @@
           wrap.prepend(card);
           setTimeout(() => { card.style.opacity = '0'; card.style.transition = 'opacity .3s'; setTimeout(() => card.remove(), 320); }, 6000);
         }
-        if ('Notification' in window && Notification.permission === 'granted' && (document.hidden || !document.hasFocus())) {
-          try {
-            const n = new Notification(`💬 ${author.name || 'Student'} posted`, { body: snippet, tag: 'nova-post-' + post.id });
-            n.onclick = () => { window.focus(); openSocialFromNotif(); n.close(); };
-          } catch (err) { }
-        }
+        showDeviceNotification(`💬 ${author.name || 'Student'} posted`, snippet, 'nova-post-' + post.id);
       }
 
       function initRealtimeFeed() {
@@ -1465,10 +1468,30 @@
           if (!('Notification' in window)) { showToast('This browser does not support notifications.', true); return; }
           const result = await Notification.requestPermission();
           syncNotifBtn();
+          if (result === 'granted') showDeviceNotification('🔔 Notifications ON', 'New posts will alert you here, like WhatsApp.', 'nova-test');
           showToast(result === 'granted' ? 'Notifications ON! New posts will alert you like WhatsApp.' : 'Notifications blocked. Allow them in browser settings.', result !== 'granted');
         });
       }
       syncNotifBtn();
+
+      // Register service worker (enables real device notifications on phone).
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch(() => { });
+      }
+      // Auto-ask once on first tap/keypress after login if not decided yet.
+      let notifAsked = false;
+      function maybeAskNotifPermission() {
+        if (notifAsked) return;
+        notifAsked = true;
+        if ('Notification' in window && Notification.permission === 'default') {
+          Notification.requestPermission().then(() => {
+            syncNotifBtn();
+            if (Notification.permission === 'granted') showDeviceNotification('🔔 Notifications ON', 'New posts will alert you here, like WhatsApp.', 'nova-test');
+          }).catch(() => { });
+        }
+      }
+      window.addEventListener('pointerdown', maybeAskNotifPermission, { once: true });
+      window.addEventListener('keydown', maybeAskNotifPermission, { once: true });
 
       document.getElementById('post-btn').addEventListener('click', async () => {
         if (!currentUser) return;
