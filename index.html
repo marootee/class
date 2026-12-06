@@ -2,11 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Nova AI - Ultimate Workspace</title>
 
   <!-- Core Libraries -->
-  <script src="https://js.puter.com/v2/"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   
   <!-- Google Fonts -->
@@ -43,9 +42,10 @@
     body.theme-cyberpunk { --bg-base: #050014; --bg-overlay: rgba(5, 0, 20, 0.85); --glass-bg: rgba(20, 0, 50, 0.8); --glass-border: #ff00ff; --glass-hover: rgba(40, 0, 100, 0.9); --primary: #00ffff; --primary-hover: #00cccc; --text-main: #ffffff; --text-muted: #ff00ff; --border-width: 2px; --shadow: 0 0 15px #ff00ff; }
     body.theme-ocean { --bg-base: #021a30; --bg-overlay: rgba(2, 26, 48, 0.8); --glass-bg: rgba(4, 40, 70, 0.8); --glass-border: rgba(6, 182, 212, 0.4); --glass-hover: rgba(8, 60, 100, 0.9); --primary: #06b6d4; --primary-hover: #0891b2; --text-main: #ecfeff; --text-muted: #67e8f9; --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6); }
     body.theme-sunset { --bg-base: #1c0808; --bg-overlay: rgba(28, 8, 8, 0.8); --glass-bg: rgba(50, 15, 15, 0.8); --glass-border: rgba(249, 115, 22, 0.4); --glass-hover: rgba(80, 25, 25, 0.9); --primary: #f97316; --primary-hover: #ea580c; --text-main: #fff7ed; --text-muted: #fdba74; --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6); }
+    body.theme-natural { --bg-base: #eef7ec; --bg-overlay: transparent; --glass-bg: #ffffff; --glass-border: #cfe3c9; --glass-hover: #e3f2df; --primary: #2e7d32; --primary-hover: #1b5e20; --text-main: #1b3a1f; --text-muted: #5b7a5e; --border-width: 1px; --shadow: 0 6px 18px rgba(27, 58, 31, 0.12); }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); -webkit-tap-highlight-color: transparent; }
-    body { background-color: var(--bg-base); color: var(--text-main); height: 100vh; display: flex; overflow: hidden; position: relative; transition: background var(--transition-smooth), color var(--transition-smooth); }
+    body { background-color: var(--bg-base); color: var(--text-main); height: 100vh; height: 100dvh; display: flex; overflow: hidden; position: relative; transition: background var(--transition-smooth), color var(--transition-smooth); }
     body::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-overlay); z-index: -1; pointer-events: none; }
     #nanobot-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
     
@@ -57,16 +57,16 @@
     /* ==========================================================================
        AUTHENTICATION & MODALS
        ========================================================================== */
-    #auth-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 10000; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; transition: opacity 0.4s ease; opacity: 1; pointer-events: auto; padding: 20px; }
+    #auth-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 10000; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; transition: opacity 0.4s ease; opacity: 1; pointer-events: auto; padding: 20px; overflow-y: auto; }
     #auth-overlay.hidden { opacity: 0; pointer-events: none; }
-    .auth-box { width: 100%; max-width: 400px; padding: 40px 30px; text-align: center; background: #111815; border: 2px solid var(--primary); border-radius: var(--radius-lg); box-shadow: 0 20px 50px rgba(0,0,0,0.9); }
+    .auth-box { width: 100%; max-width: 400px; padding: 40px 30px; text-align: center; background: var(--glass-bg); color: var(--text-main); border: 2px solid var(--primary); border-radius: var(--radius-lg); box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
     .auth-box h2 { font-size: 32px; margin-bottom: 10px; color: var(--primary); }
-    .auth-steps { text-align: left; background: #1a221e; padding: 15px; border-radius: 10px; margin-bottom: 20px; font-size: 14px; color: #94a3b8; border: 1px solid #334155; }
-    .auth-steps b { color: #fff; }
-    .auth-input { width: 100%; padding: 15px; margin-bottom: 15px; border-radius: var(--radius-md); border: 1px solid var(--glass-border); background: #1a221e; color: #ffffff; font-size: 16px; outline: none; }
+    .auth-steps { text-align: left; background: var(--glass-hover); padding: 15px; border-radius: 10px; margin-bottom: 20px; font-size: 14px; color: var(--text-muted); border: 1px solid var(--glass-border); }
+    .auth-steps b { color: var(--text-main); }
+    .auth-input { width: 100%; padding: 15px; margin-bottom: 15px; border-radius: var(--radius-md); border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text-main); font-size: 16px; outline: none; }
     .auth-input:focus { border-color: var(--primary); }
     .auth-submit-btn { width: 100%; padding: 15px; margin-top: 10px; font-size: 18px; }
-    .auth-toggle-btn { background: transparent; color: #aaa; margin-top: 15px; text-decoration: underline; font-size: 14px; cursor: pointer; }
+    .auth-toggle-btn { background: transparent; color: var(--text-muted); margin-top: 15px; text-decoration: underline; font-size: 14px; cursor: pointer; }
 
     /* Profile Modal */
     #profile-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9000; background: rgba(0,0,0,0.7); display: none; align-items: flex-end; justify-content: center; backdrop-filter: blur(5px); }
@@ -92,13 +92,15 @@
     /* ==========================================================================
        SIDEBAR (DESKTOP)
        ========================================================================== */
-    #sidebar { width: 280px; margin: 16px; display: flex; flex-direction: column; height: calc(100vh - 32px); z-index: 10; transition: width 0.3s; overflow: hidden; white-space: nowrap; }
+    #sidebar { width: 280px; margin: 16px; display: flex; flex-direction: column; height: calc(100vh - 32px); height: calc(100dvh - 32px); z-index: 10; transition: width 0.3s; overflow: hidden; white-space: nowrap; }
     #sidebar.collapsed { width: 80px; }
     .sidebar-header { padding: 24px; font-size: 32px; font-weight: 800; font-family: var(--font-heading); display: flex; justify-content: space-between; align-items: center;}
     .sidebar-header span { color: var(--primary); }
     .collapse-btn { background: transparent; color: var(--text-main); font-size: 20px; padding: 5px; }
     .new-chat-btn { margin: 0 16px 16px 16px; padding: 14px; background: var(--primary); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; box-shadow: var(--shadow); overflow: hidden; }
     #sidebar.collapsed .new-chat-btn span { display: none; }
+    #sidebar.collapsed .sidebar-header > div { display: none; }
+    #sidebar.collapsed .theme-switcher { display: none; }
     .nav-menu { padding: 0 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; overflow-y: auto; overflow-x: hidden; }
     .nav-item { padding: 14px 18px; color: var(--text-main); opacity: 0.8; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 12px; border: var(--border-width) solid transparent; }
     .nav-item:hover, .nav-item.active { background: var(--primary); color: #fff; opacity: 1; }
@@ -113,7 +115,7 @@
     /* ==========================================================================
        MAIN CONTENT & SCREENS
        ========================================================================== */
-    #main-content { flex: 1; display: flex; flex-direction: column; height: 100vh; padding: 16px 16px 16px 0; overflow: hidden; position: relative; z-index: 2; }
+    #main-content { flex: 1; display: flex; flex-direction: column; height: 100vh; height: 100dvh; padding: 16px 16px 16px 0; overflow: hidden; position: relative; z-index: 2; }
     .screen { display: none; flex-direction: column; height: 100%; width: 100%; overflow-y: auto; padding: 30px; padding-bottom: 100px; }
     .screen.active { display: flex; animation: fadeSlideIn var(--transition-smooth) forwards; }
     @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
@@ -169,7 +171,7 @@
     .post-info { display: flex; flex-direction: column; }
     .post-info .name { font-weight: 700; font-size: 16px; }
     .post-info .time { font-size: 12px; color: var(--text-muted); }
-    .post-content { font-size: 15px; line-height: 1.6; margin-bottom: 15px; word-wrap: break-word; }
+    .post-content { font-size: 15px; line-height: 1.6; margin-bottom: 15px; word-wrap: break-word; white-space: pre-wrap; }
     .post-actions { display: flex; gap: 20px; border-top: 1px solid var(--glass-border); padding-top: 12px; }
     .post-action-btn { background: none; border: none; color: var(--text-muted); font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: 0.2s; }
     .post-action-btn:hover { color: var(--primary); }
@@ -181,12 +183,12 @@
     .comment { display: flex; gap: 10px; align-items: flex-start; }
     .comment .avatar { width: 30px; height: 30px; font-size: 14px; }
     .comment-body { background: rgba(0,0,0,0.2); padding: 10px 15px; border-radius: 15px; flex: 1; }
-    .comment-body .name { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
-    .comment-body .text { font-size: 14px; color: #fff; }
+    .comment-body .name { font-size: 13px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .comment-body .text { font-size: 14px; color: var(--text-main); white-space: pre-wrap; }
     .comment-input-row { display: flex; gap: 10px; }
     .comment-input-row input { 
       flex: 1; padding: 10px 15px; border-radius: 20px; border: 1px solid var(--glass-border); 
-      background: rgba(0,0,0,0.3); color: #ffffff; outline: none; font-size: 14px;
+      background: var(--glass-bg); color: var(--text-main); outline: none; font-size: 14px;
     }
     .comment-input-row button { padding: 0 20px; border-radius: 20px; }
 
@@ -244,6 +246,30 @@
     @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
 
     /* ==========================================================================
+       MOTIVATION, LEADERBOARD & EXTRAS
+       ========================================================================== */
+    .motivation-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: stretch; }
+    .motivation-quote-cloud { display: flex; flex-direction: column; gap: 16px; }
+    .q-cloud-text { background: var(--glass-bg); border: var(--border-width) solid var(--glass-border); border-radius: var(--radius-lg); padding: 22px 26px; font-size: 19px; font-weight: 600; line-height: 1.5; box-shadow: var(--shadow); }
+    .q-cloud-text::before { content: '“'; color: var(--primary); font-size: 34px; font-weight: 900; margin-right: 4px; vertical-align: -6px; }
+    .motivation-collage { position: relative; border-radius: var(--radius-lg); overflow: hidden; border: var(--border-width) solid var(--glass-border); min-height: 320px; }
+    .motivation-collage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .collage-title { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 20px; font-family: var(--font-heading); font-size: 42px; font-weight: 900; letter-spacing: 4px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,0.85)); }
+    .model-badge { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+    .model-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 8px var(--primary); }
+    .leaderboard { margin-top: 20px; }
+    .lb-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--glass-bg); border: var(--border-width) solid var(--glass-border); margin-bottom: 8px; }
+    .lb-rank { font-weight: 800; width: 30px; color: var(--primary); }
+    .lb-name { flex: 1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lb-xp { font-weight: 800; color: var(--primary); font-size: 14px; }
+    .worksheet { background: var(--glass-bg); border: var(--border-width) solid var(--glass-border); border-radius: var(--radius-lg); padding: 24px; line-height: 1.8; }
+    .post-action-btn.danger { color: #ef4444; margin-left: auto; }
+    .comment-delete { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 13px; padding: 0 4px; }
+    .empty-note { text-align: center; color: var(--text-muted); padding: 20px; }
+    .quiz-feedback { line-height: 1.6; }
+    @media (max-width: 768px) { .motivation-grid { grid-template-columns: 1fr; } .collage-title { font-size: 30px; } }
+
+    /* ==========================================================================
        MOBILE BOTTOM NAVIGATION BAR
        ========================================================================== */
     #mobile-nav {
@@ -271,22 +297,22 @@
        ========================================================================== */
     @media (max-width: 768px) {
       :root { --border-width: 1px; --radius-lg: 15px; --radius-md: 10px; }
-      body { padding-bottom: 65px; }
+      body { padding-bottom: 65px; height: 100dvh; }
       #sidebar { display: none !important; }
       #mobile-nav { display: flex; }
       
-      #main-content { padding: 0; height: calc(100vh - 65px); }
+      #main-content { padding: 0; height: calc(100vh - 65px); height: calc(100dvh - 65px); }
       
       .screen { 
-        position: fixed; top: 0; left: 0; width: 100vw; height: calc(100vh - 65px); 
+        position: fixed; top: 0; left: 0; width: 100%; max-width: 100vw; height: calc(100vh - 65px); height: calc(100dvh - 65px);
         z-index: 1000; background: var(--bg-base); padding: 80px 15px 100px 15px; 
-        border-radius: 0; border: none; overflow-y: auto; display: none; 
+        border-radius: 0; border: none; overflow-y: auto; overflow-x: hidden; display: none; 
       }
       .screen.active { display: flex; }
 
       .mobile-back-btn {
-        display: flex; align-items: center; justify-content: center;
-        position: fixed; top: 15px; left: 15px;
+        display: none; align-items: center; justify-content: center;
+        position: fixed; top: 12px; left: 0; right: 0; margin: 0 auto; width: max-content;
         padding: 10px 18px; background: var(--primary); color: #fff;
         border-radius: 30px; font-weight: 700; font-size: 15px;
         z-index: 1100; box-shadow: 0 4px 15px rgba(0,0,0,0.5);
@@ -299,9 +325,12 @@
         background: var(--glass-bg); backdrop-filter: blur(10px); border-bottom: 1px solid var(--glass-border);
       }
 
-      .tools-grid { grid-template-columns: 1fr; }
-      .options-grid { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .tools-grid { grid-template-columns: minmax(0, 1fr); }
+      .options-grid { grid-template-columns: minmax(0, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .tool-card, .stat-card { min-width: 0; }
+      .task-input-row input { min-width: 0; }
+      .timer-display { font-size: 56px; }
       .stat-value { font-size: 28px; }
       .dash-header { font-size: 24px; margin-top: 10px; margin-bottom: 15px; }
       
@@ -314,18 +343,34 @@
       .planner-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
       .planner-grid { min-width: 800px; }
     }
+
+    /* PRINT (worksheets) */
+    @media print {
+      #sidebar, #mobile-nav, .mobile-header, .mobile-back-btn, #toast-container,
+      #nanobot-canvas, .input-wrapper, .top-bar, .quiz-header,
+      #generate-quiz-btn, #generate-worksheet-btn { display: none !important; }
+      body, #main-content { height: auto !important; overflow: visible !important; background: #fff !important; }
+      .screen { position: static !important; display: none !important; height: auto !important; padding: 0 !important; }
+      #quiz-screen { display: block !important; }
+      .worksheet { border: none !important; background: #fff !important; color: #000 !important; }
+      #quiz-output > .btn, #quiz-output .worksheet + .btn { display: none !important; }
+    }
   </style>
 </head>
 <body class="theme-official">
+  <script>
+    try { document.body.className = localStorage.getItem('nova_theme') || 'theme-official'; } catch (e) {}
+  </script>
 
   <!-- AUTH OVERLAY -->
   <div id="auth-overlay">
     <div class="auth-box glass">
       <h2 id="auth-title">Student Login</h2>
       <div class="auth-steps">
-        <div>Step 1: Type a username (e.g. <b>rahul_8A</b>)</div>
-        <div>Step 2: Type a password</div>
+        <div>Step 1: Pick a username (letters and numbers only)</div>
+        <div>Step 2: Pick a password</div>
         <div>Step 3: Click <b>Sign Up</b> (or Login)</div>
+        <div style="margin-top:8px; font-size:12px;">No email needed. AI features are free and need no extra login.</div>
       </div>
       <input type="text" id="auth-name" class="auth-input" placeholder="Username">
       <input type="password" id="auth-password" class="auth-input" placeholder="Password">
@@ -377,7 +422,7 @@
   <!-- MOBILE HEADER & BACK BUTTON -->
   <div class="mobile-header" id="mobile-header">
     <div style="font-size: 20px; font-weight: 800;">Nova<span style="color:var(--primary)">.AI</span></div>
-    <div class="avatar" id="mobile-avatar" style="width: 36px; height: 36px; font-size: 18px;" onclick="document.getElementById('profile-modal').classList.add('active')">🦊</div>
+    <div class="avatar" id="mobile-avatar" style="width: 36px; height: 36px; font-size: 18px;" onclick="openProfileModal()">🦊</div>
   </div>
   <div class="mobile-back-btn" id="mobile-back-btn">← Back</div>
 
@@ -411,7 +456,7 @@
       <button class="theme-btn" data-theme="theme-ocean" title="Ocean">🌊</button>
       <button class="theme-btn" data-theme="theme-sunset" title="Sunset">🌅</button>
     </div>
-    <div class="sidebar-footer" onclick="document.getElementById('profile-modal').classList.add('active')">
+    <div class="sidebar-footer" onclick="openProfileModal()">
       <div class="avatar" id="sidebar-avatar">🦊</div>
       <div style="flex: 1; overflow: hidden;">
         <div style="font-size: 16px; font-weight: 700; white-space: nowrap; text-overflow: ellipsis;" id="sidebar-name">Loading...</div>
@@ -450,16 +495,16 @@
           <div class="task-list" id="task-list"></div>
         </div>
       </div>
+      <div class="tool-card glass leaderboard">
+        <h3>🏆 Class Leaderboard</h3>
+        <div id="leaderboard-list"><p class="empty-note">Loading...</p></div>
+      </div>
     </div>
 
     <!-- SOCIAL HUB -->
     <div id="social-screen" class="screen glass">
       <div class="social-container">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; margin-top: 10px;">
-          <h1 style="font-size: 24px;">🌐 Student Community</h1>
-          <!-- ADMIN DELETE FEED BUTTON (Hidden by default) -->
-          <button id="admin-delete-feed-btn" class="btn btn-primary" style="display: none; background: #ef4444; border-color: #ef4444; padding: 8px 12px; font-size: 14px;">Delete Feed</button>
-        </div>
+        <h1 style="font-size: 24px; margin-bottom: 20px; margin-top: 10px;">🌐 Student Community</h1>
         
         <!-- Users Section -->
         <div class="users-section">
@@ -498,6 +543,7 @@
             <div style="font-size: 64px; margin-bottom: 20px;">✨</div>
             <h1 style="font-size: 32px; margin-bottom: 10px;">How can I help you today?</h1>
             <p style="font-size: 18px; opacity: 0.8;">Ask for code, generate images, or solve math.</p>
+            <p style="font-size: 13px; opacity: 0.6; margin-top: 10px;">Free AI • No login needed</p>
           </div>
         </div>
       </div>
@@ -617,6 +663,12 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_Xe6Mju2nQkeUzJ3R3UDGUg_8bgrOlBG';
 
     document.addEventListener('DOMContentLoaded', () => {
+      if (!window.supabase) {
+        document.getElementById('auth-title').innerText = 'Connection Error';
+        document.querySelector('.auth-steps').innerHTML = '<div>Could not load the database library.<br>Check your internet connection and refresh the page.</div>';
+        document.getElementById('auth-submit-btn').disabled = true;
+        return;
+      }
       const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
       let currentUser = null;
@@ -628,12 +680,26 @@
         theme: localStorage.getItem("nova_theme") || "theme-official"
       };
 
+      // SHARED RUNTIME STATE
+      let presenceChannel = null;
+      let feedChannel = null;
+      let onlineIds = new Set();
+      let trendingLoaded = false;
+      let activeSpeechBtn = null;
+      let particleColor = '#10b981';
+
       // UTILS
+      function esc(value) {
+        return String(value ?? '').replace(/[&<>"']/g, ch => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
       function showToast(message, isError = false) {
         const container = document.getElementById('toast-container');
         const toast = document.createElement('div');
         toast.className = `toast ${isError ? 'error' : ''}`;
-        toast.innerHTML = `<span>${isError ? '❌' : '✅'}</span> <span>${message}</span>`;
+        toast.innerHTML = `<span>${isError ? '❌' : '✅'}</span> <span>${esc(message)}</span>`;
         container.appendChild(toast);
         setTimeout(() => {
           toast.style.animation = 'slideUpToast 0.3s ease reverse forwards';
@@ -641,23 +707,165 @@
         }, 3000);
       }
 
-      function extractText(response) {
-        if (!response) return "";
-        if (response.message && response.message.content) {
-          const c = response.message.content;
-          if (typeof c === "string") return c;
-          if (Array.isArray(c)) return c.map(x => x.text || "").join("");
+      // ============================================================
+      // FREE AI - no API key, no signup, no login required.
+      // Tries several free providers and falls back automatically.
+      // ============================================================
+      const AI_PROVIDERS = [
+        { name: 'Free AI', url: 'https://api.apiaifree.com/v1/chat/completions', model: 'free-ai' },
+        { name: 'Free AI 2', url: 'https://api.keyapiaifree.com/v1/chat/completions', model: 'free-ai' },
+        { name: 'Pollinations', url: 'https://text.pollinations.ai/openai', model: 'openai', pollinations: true }
+      ];
+
+      function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
+      function extractAIText(data) {
+        const content = data?.choices?.[0]?.message?.content;
+        if (Array.isArray(content)) return content.map(part => part?.text || '').join('');
+        return content || '';
+      }
+
+      async function aiChat(messages, options = {}) {
+        let lastError = null;
+        for (const provider of AI_PROVIDERS) {
+          const attempts = provider.pollinations ? 2 : 3;
+          for (let attempt = 0; attempt < attempts; attempt++) {
+            try {
+              const body = { model: provider.model, messages };
+              if (provider.pollinations) {
+                body.private = true;
+              } else {
+                body.max_tokens = options.maxTokens || 1200;
+                body.temperature = options.temperature ?? 0.6;
+                if (options.json) body.response_format = { type: 'json_object' };
+              }
+              const res = await fetch(provider.url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+              });
+              if (!res.ok) throw new Error(`${provider.name} HTTP ${res.status}`);
+              const data = await res.json();
+              const text = extractAIText(data);
+              if (!text) throw new Error(`${provider.name} returned an empty reply`);
+              return text;
+            } catch (err) {
+              lastError = err;
+              if (attempt < attempts - 1) await sleep(1200 + attempt * 1500);
+            }
+          }
         }
-        return response.text || String(response);
+        throw lastError || new Error('All free AI providers are busy. Please try again.');
+      }
+
+      // Ask for JSON and parse it even if the model wraps it in text or an object.
+      async function aiJSON(prompt, options = {}) {
+        const text = await aiChat([
+          { role: 'system', content: 'You return only valid JSON. No markdown, no commentary.' },
+          { role: 'user', content: prompt }
+        ], { ...options, json: true, maxTokens: options.maxTokens || 2000 });
+        const cleaned = text.replace(/```json/gi, '').replace(/```/g, '').trim();
+        const firstArray = cleaned.indexOf('[');
+        const firstObject = cleaned.indexOf('{');
+        let start = -1, openChar = '', closeChar = '';
+        if (firstArray !== -1 && (firstObject === -1 || firstArray < firstObject)) {
+          start = firstArray; openChar = '['; closeChar = ']';
+        } else if (firstObject !== -1) {
+          start = firstObject; openChar = '{'; closeChar = '}';
+        }
+        if (start === -1) throw new Error('AI did not return JSON');
+        // Find the matching closing bracket, respecting nested brackets and strings.
+        let depth = 0, inString = false, escape = false, end = -1;
+        for (let i = start; i < cleaned.length; i++) {
+          const ch = cleaned[i];
+          if (inString) {
+            if (escape) escape = false;
+            else if (ch === '\\') escape = true;
+            else if (ch === '"') inString = false;
+            continue;
+          }
+          if (ch === '"') { inString = true; continue; }
+          if (ch === openChar) depth++;
+          else if (ch === closeChar) { depth--; if (depth === 0) { end = i; break; } }
+        }
+        if (end === -1) throw new Error('AI returned incomplete JSON');
+        return JSON.parse(cleaned.slice(start, end + 1));
+      }
+
+      function asArray(value, keys = []) {
+        if (Array.isArray(value)) return value;
+        if (value && typeof value === 'object') {
+          for (const key of keys) if (Array.isArray(value[key])) return value[key];
+          return [value];
+        }
+        return [];
+      }
+
+      function aiImageUrl(prompt) {
+        const seed = Math.floor(Math.random() * 1e9);
+        return `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=1024&nologo=true&seed=${seed}`;
+      }
+
+      // Fallback image generator: Hugging Face FLUX.1-schnell (free, no key).
+      async function aiImageFallback(prompt) {
+        const base = 'https://black-forest-labs-flux-1-schnell.hf.space/gradio_api/call/infer';
+        const submit = await fetch(base, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ data: [prompt, Math.floor(Math.random() * 1e9), true, 768, 768, 4] })
+        });
+        if (!submit.ok) throw new Error('Image service busy');
+        const { event_id } = await submit.json();
+        const stream = await fetch(`${base}/${event_id}`);
+        if (!stream.ok) throw new Error('Image service busy');
+        const text = await stream.text();
+        const match = text.match(/"url":\s*"([^"]+)"/);
+        if (!match) throw new Error('No image returned');
+        return match[1].replace(/\\u0026/g, '&');
+      }
+
+      window.handleImageError = async function(img) {
+        if (!img || img.dataset.retried === '1') return;
+        img.dataset.retried = '1';
+        img.onerror = null;
+        const prompt = img.dataset.prompt || '';
+        img.alt = 'Generating image...';
+        img.style.opacity = '0.5';
+        try {
+          const url = await aiImageFallback(prompt);
+          img.src = url;
+          img.style.opacity = '1';
+        } catch (err) {
+          console.error(err);
+          img.style.display = 'none';
+          const note = document.createElement('div');
+          note.className = 'empty-note';
+          note.textContent = 'Image service is busy. Please try again.';
+          if (img.parentElement) img.parentElement.appendChild(note);
+        }
+      };
+
+      function stopSpeech() {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (activeSpeechBtn) {
+          activeSpeechBtn.innerHTML = '🔊 Listen';
+          activeSpeechBtn.dataset.speaking = '0';
+          activeSpeechBtn = null;
+        }
       }
 
       function formatMarkdown(text) {
-        let formatted = text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
-        formatted = formatted.replace(/```(\w*)\n([\s\S]*?)```/g, (match, lang, code) => {
-          const id = 'code-' + Math.random().toString(36).substr(2, 9);
-          return `<div style="background:#1e1e1e; border-radius:8px; margin:10px 0; overflow:hidden; color:#d4d4d4;"><div style="background:#2d2d2d; padding:8px 12px; display:flex; justify-content:space-between; font-size:12px; color:#a3a3a3; border-bottom:1px solid #444;"><span>${lang || 'code'}</span><button class="copy-code-btn" data-code-id="${id}" style="background:transparent; border:1px solid #555; color:white; padding:2px 8px; border-radius:4px; cursor:pointer;">📋 Copy</button></div><pre style="padding:12px; overflow-x:auto; font-family:monospace; font-size:14px;" id="${id}"><code>${code.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</code></pre></div>`;
+        const blocks = [];
+        let out = esc(text).replace(/```(\w*)\n?([\s\S]*?)```/g, (match, lang, code) => {
+          const id = 'code-' + Math.random().toString(36).slice(2, 11);
+          const index = blocks.length;
+          blocks.push(`<div style="background:#1e1e1e; border-radius:8px; margin:10px 0; overflow:hidden; color:#d4d4d4;"><div style="background:#2d2d2d; padding:8px 12px; display:flex; justify-content:space-between; font-size:12px; color:#a3a3a3; border-bottom:1px solid #444;"><span>${esc(lang || 'code')}</span><button class="copy-code-btn" data-code-id="${id}" style="background:transparent; border:1px solid #555; color:white; padding:2px 8px; border-radius:4px; cursor:pointer;">📋 Copy</button></div><pre style="padding:12px; overflow-x:auto; font-family:monospace; font-size:14px;" id="${id}"><code>${code}</code></pre></div>`);
+          return `\u0000CODEBLOCK${index}\u0000`;
         });
-        return formatted.replace(/\n/g, '<br>');
+        out = out.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+        out = out.replace(/\n/g, '<br>');
+        out = out.replace(/\u0000CODEBLOCK(\d+)\u0000/g, (match, index) => blocks[Number(index)]);
+        return out;
       }
 
       // AUTH
@@ -673,31 +881,51 @@
         authToggleBtn.innerText = isLoginMode ? "Don't have an account? Sign Up" : "Already have an account? Login";
       });
 
-      document.getElementById('auth-submit-btn').addEventListener('click', async () => {
+      async function handleAuth() {
         const name = document.getElementById('auth-name').value.trim();
         const password = document.getElementById('auth-password').value.trim();
         if (!name || !password) return showToast("Please enter Username and Password", true);
 
         const safeName = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (!safeName) return showToast("Username must contain letters or numbers.", true);
         const dummyEmail = `${safeName}@novaapp.com`;
-        const dummyPassword = `${password}NovaSecret123!`; 
+        const dummyPassword = `${password}NovaSecret123!`;
 
         const btn = document.getElementById('auth-submit-btn');
-        btn.innerText = "Processing...";
+        btn.innerText = "Processing..."; btn.disabled = true;
 
-        if (isLoginMode) {
-          const { error } = await supabase.auth.signInWithPassword({ email: dummyEmail, password: dummyPassword });
-          if (error) { showToast("Invalid username or password.", true); btn.innerText = "Login"; }
-        } else {
-          const { data, error } = await supabase.auth.signUp({ email: dummyEmail, password: dummyPassword });
-          if (error) { showToast(error.message, true); btn.innerText = "Sign Up"; }
-          else { showToast("Account created! Logging in...", false); }
+        try {
+          if (isLoginMode) {
+            const { error } = await supabase.auth.signInWithPassword({ email: dummyEmail, password: dummyPassword });
+            if (error) showToast("Invalid username or password.", true);
+          } else {
+            const { data, error } = await supabase.auth.signUp({ email: dummyEmail, password: dummyPassword });
+            if (error) showToast(error.message, true);
+            else if (!data.session) showToast("Account created! Please log in.", false);
+            else showToast("Account created! Logging in...", false);
+          }
+        } finally {
+          btn.innerText = isLoginMode ? "Login" : "Sign Up";
+          btn.disabled = false;
         }
+      }
+
+      document.getElementById('auth-submit-btn').addEventListener('click', handleAuth);
+      ['auth-name', 'auth-password'].forEach(id => {
+        document.getElementById(id).addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); handleAuth(); }
+        });
       });
 
-      function logout() {
-        supabase.auth.signOut();
+      async function logout() {
+        stopSpeech();
+        if (presenceChannel) { await supabase.removeChannel(presenceChannel); presenceChannel = null; }
+        if (feedChannel) { await supabase.removeChannel(feedChannel); feedChannel = null; }
+        onlineIds = new Set();
+        await supabase.auth.signOut();
         document.getElementById('profile-modal').classList.remove('active');
+        state.chat.history = [];
+        renderWelcome();
         switchScreen('dashboard-screen', document.querySelector('.nav-item'));
       }
       document.getElementById('modal-logout-btn').addEventListener('click', logout);
@@ -706,20 +934,18 @@
         if (session) {
           currentUser = session.user;
           authOverlay.classList.add('hidden');
-          loadUserData();
-          
-          // ADMIN CHECK (admin@novaapp.com)
-          if (currentUser.email === 'admin@novaapp.com') {
-            document.getElementById('admin-delete-feed-btn').style.display = 'block';
-          } else {
-            document.getElementById('admin-delete-feed-btn').style.display = 'none';
-          }
+          // Avoid calling Supabase directly inside this callback (it can deadlock).
+          setTimeout(async () => {
+            try { await loadUserData(); } catch (err) { console.error(err); }
+            initPresence();
+            initRealtimeFeed();
+          }, 0);
         } else {
           currentUser = null;
           authOverlay.classList.remove('hidden');
           state.profile = { name: "Student", xp: 0, avatar: "🦊" }; state.tasks = []; state.planner = {};
           updateUI(); renderTasks(); renderPlanner();
-          document.getElementById('admin-delete-feed-btn').style.display = 'none';
+          stopSpeech();
         }
       });
 
@@ -749,6 +975,8 @@
           });
         }
         renderPlanner();
+        updateStreak();
+        loadLeaderboard();
       }
 
       // UI UPDATES
@@ -758,15 +986,18 @@
         document.getElementById('sidebar-avatar').innerText = state.profile.avatar || "🦊";
         document.getElementById('mobile-avatar').innerText = state.profile.avatar || "🦊";
         document.getElementById('create-post-avatar').innerText = state.profile.avatar || "🦊";
-        document.getElementById('profile-display-avatar').innerText = state.profile.avatar || "🦊";
-        document.getElementById('profile-name-input').value = state.profile.name;
         document.getElementById('dash-xp').innerText = state.profile.xp;
         document.getElementById('sidebar-xp').innerText = state.profile.xp;
-        
-        document.querySelectorAll('.emoji-option').forEach(el => {
-          if (el.dataset.emoji === state.profile.avatar) el.classList.add('selected');
-          else el.classList.remove('selected');
-        });
+
+        const modalOpen = document.getElementById('profile-modal').classList.contains('active');
+        if (!modalOpen) {
+          document.getElementById('profile-display-avatar').innerText = state.profile.avatar || "🦊";
+          document.getElementById('profile-name-input').value = state.profile.name;
+          document.querySelectorAll('.emoji-option').forEach(el => {
+            if (el.dataset.emoji === state.profile.avatar) el.classList.add('selected');
+            else el.classList.remove('selected');
+          });
+        }
       }
 
       async function addXP(amount) {
@@ -775,15 +1006,93 @@
         updateUI();
         showToast(`+${amount} XP earned!`);
         await supabase.from('profiles').update({ xp: state.profile.xp }).eq('id', currentUser.id);
+        loadLeaderboard();
+      }
+
+      // STREAK (stored on this device)
+      function localDateString(date) {
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+      }
+
+      function updateStreak() {
+        const today = localDateString(new Date());
+        const last = localStorage.getItem('nova_last_visit');
+        let streak = parseInt(localStorage.getItem('nova_streak') || '0', 10) || 0;
+        if (last !== today) {
+          const yesterday = localDateString(new Date(Date.now() - 86400000));
+          streak = last === yesterday ? streak + 1 : 1;
+          localStorage.setItem('nova_streak', String(streak));
+          localStorage.setItem('nova_last_visit', today);
+        }
+        if (!streak) streak = 1;
+        document.getElementById('dash-streak').innerText = `${streak} ${streak === 1 ? 'Day' : 'Days'}`;
+      }
+
+      // LEADERBOARD (uses the existing profiles table)
+      async function loadLeaderboard() {
+        const el = document.getElementById('leaderboard-list');
+        if (!el) return;
+        const { data, error } = await supabase.from('profiles').select('name, avatar, xp').order('xp', { ascending: false }).limit(5);
+        if (error || !data) { el.innerHTML = '<p class="empty-note">Could not load leaderboard.</p>'; return; }
+        if (!data.length) { el.innerHTML = '<p class="empty-note">No students yet.</p>'; return; }
+        el.innerHTML = data.map((p, i) => `
+          <div class="lb-row">
+            <div class="lb-rank">#${i + 1}</div>
+            <div class="avatar" style="width:34px;height:34px;font-size:17px;">${esc(p.avatar || '🦊')}</div>
+            <div class="lb-name">${esc(p.name)}</div>
+            <div class="lb-xp">${p.xp || 0} XP</div>
+          </div>
+        `).join('');
+      }
+
+      // REALTIME PRESENCE + FEED
+      async function initPresence() {
+        if (!currentUser) return;
+        if (presenceChannel) { await supabase.removeChannel(presenceChannel); presenceChannel = null; }
+        const channel = supabase.channel('online-users', { config: { presence: { key: currentUser.id } } });
+        presenceChannel = channel;
+        channel.on('presence', { event: 'sync' }, () => {
+          onlineIds = new Set(Object.keys(channel.presenceState()));
+          document.querySelectorAll('.user-badge').forEach(el => {
+            el.classList.toggle('online', onlineIds.has(el.dataset.userId));
+          });
+        });
+        channel.subscribe(async (status) => {
+          if (status === 'SUBSCRIBED') {
+            await channel.track({ name: state.profile.name, avatar: state.profile.avatar });
+          }
+        });
+      }
+
+      function initRealtimeFeed() {
+        if (feedChannel) return;
+        const refresh = () => {
+          if (document.getElementById('social-screen').classList.contains('active')) loadSocialFeed();
+        };
+        feedChannel = supabase.channel('feed-changes')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, refresh)
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'comments' }, refresh)
+          .subscribe();
       }
 
       // PROFILE MODAL
       let selectedEmoji = "🦊";
+      function openProfileModal() {
+        selectedEmoji = state.profile.avatar || "🦊";
+        document.getElementById('profile-name-input').value = state.profile.name || "Student";
+        document.getElementById('profile-display-avatar').innerText = selectedEmoji;
+        document.querySelectorAll('.emoji-option').forEach(opt => {
+          opt.classList.toggle('selected', opt.dataset.emoji === selectedEmoji);
+        });
+        document.getElementById('profile-modal').classList.add('active');
+      }
+      window.openProfileModal = openProfileModal;
+
       document.querySelectorAll('.emoji-option').forEach(el => {
         el.addEventListener('click', (e) => {
           document.querySelectorAll('.emoji-option').forEach(opt => opt.classList.remove('selected'));
-          e.target.classList.add('selected');
-          selectedEmoji = e.target.dataset.emoji;
+          e.currentTarget.classList.add('selected');
+          selectedEmoji = e.currentTarget.dataset.emoji;
           document.getElementById('profile-display-avatar').innerText = selectedEmoji;
         });
       });
@@ -794,8 +1103,9 @@
         state.profile.name = newName;
         state.profile.avatar = selectedEmoji;
         updateUI();
-        await supabase.from('profiles').update({ name: state.profile.name, avatar: state.profile.avatar }).eq('id', currentUser.id);
-        showToast("Profile Updated!");
+        const { error } = await supabase.from('profiles').update({ name: state.profile.name, avatar: state.profile.avatar }).eq('id', currentUser.id);
+        if (error) showToast("Could not save profile.", true);
+        else showToast("Profile Updated!");
         document.getElementById('profile-modal').classList.remove('active');
       });
 
@@ -803,46 +1113,82 @@
         document.getElementById('profile-modal').classList.remove('active');
       });
 
+      document.getElementById('profile-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'profile-modal') e.currentTarget.classList.remove('active');
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') document.getElementById('profile-modal').classList.remove('active');
+      });
+
       // SOCIAL HUB
       async function loadAllUsers() {
         const row = document.getElementById('users-row');
         const { data: profiles, error } = await supabase.from('profiles').select('*');
-        
+
         if (error || !profiles) {
-          row.innerHTML = "<p>Could not load users.</p>";
+          row.innerHTML = '<p class="empty-note">Could not load users.</p>';
           return;
         }
 
-        row.innerHTML = profiles.map(p => {
-          const isOnline = Math.random() > 0.3;
-          return `
-            <div class="user-badge ${isOnline ? 'online' : ''}">
-              <div class="avatar-wrap">
-                <div class="avatar">${p.avatar || '🦊'}</div>
-                <div class="status-dot"></div>
-              </div>
-              <span>${p.name}</span>
+        row.innerHTML = profiles.map(p => `
+          <div class="user-badge ${onlineIds.has(p.id) ? 'online' : ''}" data-user-id="${esc(p.id)}">
+            <div class="avatar-wrap">
+              <div class="avatar">${esc(p.avatar || '🦊')}</div>
+              <div class="status-dot"></div>
             </div>
-          `;
-        }).join('');
+            <span>${esc(p.name)}</span>
+          </div>
+        `).join('');
       }
+
+      function likeKey(postId) { return `nova_like_${currentUser ? currentUser.id : 'guest'}_${postId}`; }
+
+      window.toggleLike = function(btn, postId) {
+        const liked = btn.classList.toggle('liked');
+        btn.innerHTML = liked ? '❤️ Liked' : '❤️ Like';
+        localStorage.setItem(likeKey(postId), liked ? '1' : '0');
+      };
+
+      window.deletePost = async function(postId) {
+        if (!confirm('Delete this post? This cannot be undone.')) return;
+        const { error } = await supabase.from('posts').delete().eq('id', postId);
+        if (error) { showToast('Could not delete post (database rules).', true); return; }
+        const el = document.getElementById(`post-${postId}`);
+        if (el) el.remove();
+        showToast('Post deleted.');
+      };
+
+      window.deleteComment = async function(commentId, postId) {
+        if (!confirm('Delete this comment?')) return;
+        const { error } = await supabase.from('comments').delete().eq('id', commentId);
+        if (error) { showToast('Could not delete comment (database rules).', true); return; }
+        const el = document.getElementById(`comment-${commentId}`);
+        if (el) el.remove();
+        const countBtn = document.querySelector(`#post-${postId} .comment-count-btn`);
+        if (countBtn) {
+          const n = Math.max(0, (parseInt(countBtn.dataset.count || '0', 10) || 0) - 1);
+          countBtn.dataset.count = n;
+          countBtn.innerHTML = `💬 Comment (${n})`;
+        }
+        showToast('Comment deleted.');
+      };
 
       async function loadSocialFeed() {
         const feed = document.getElementById('post-feed');
-        feed.innerHTML = `<p style="text-align:center; padding:20px;">Loading feed...</p>`;
-        
+        feed.innerHTML = '<p class="empty-note">Loading feed...</p>';
+
         const { data: posts, error: postError } = await supabase
           .from('posts')
           .select('*')
           .order('created_at', { ascending: false });
 
-        if (postError) { 
-          feed.innerHTML = `<p style="text-align:center; color:red;">Error loading posts.</p>`;
-          return; 
+        if (postError) {
+          feed.innerHTML = '<p class="empty-note">Error loading posts.</p>';
+          return;
         }
 
         if (!posts || posts.length === 0) {
-          feed.innerHTML = `<p style="text-align:center; color:var(--text-muted);">No posts yet. Be the first to share!</p>`;
+          feed.innerHTML = '<p class="empty-note">No posts yet. Be the first to share!</p>';
           return;
         }
 
@@ -864,15 +1210,18 @@
           const date = new Date(post.created_at);
           const timeStr = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
           const postComments = commentsByPost[post.id] || [];
+          const liked = localStorage.getItem(likeKey(post.id)) === '1';
+          const canDelete = currentUser && post.user_id === currentUser.id;
 
           const commentsHtml = postComments.map(c => {
             const cAuthor = profileMap[c.user_id] || { name: 'Unknown', avatar: '👤' };
+            const canDeleteComment = currentUser && c.user_id === currentUser.id;
             return `
-              <div class="comment">
-                <div class="avatar">${cAuthor.avatar}</div>
+              <div class="comment" id="comment-${c.id}">
+                <div class="avatar">${esc(cAuthor.avatar || '👤')}</div>
                 <div class="comment-body">
-                  <div class="name">${cAuthor.name}</div>
-                  <div class="text">${c.content}</div>
+                  <div class="name">${esc(cAuthor.name)}${canDeleteComment ? `<button class="comment-delete" onclick="deleteComment('${c.id}','${post.id}')" title="Delete">✕</button>` : ''}</div>
+                  <div class="text">${esc(c.content)}</div>
                 </div>
               </div>
             `;
@@ -881,21 +1230,20 @@
           return `
             <div class="post" id="post-${post.id}">
               <div class="post-header">
-                <div class="avatar">${author.avatar}</div>
+                <div class="avatar">${esc(author.avatar || '👤')}</div>
                 <div class="post-info">
-                  <div class="name">${author.name}</div>
+                  <div class="name">${esc(author.name)}</div>
                   <div class="time">${timeStr}</div>
                 </div>
+                ${canDelete ? `<button class="post-action-btn danger" onclick="deletePost('${post.id}')" title="Delete post">🗑️</button>` : ''}
               </div>
-              <div class="post-content">${post.content}</div>
+              <div class="post-content">${esc(post.content)}</div>
               <div class="post-actions">
-                <button class="post-action-btn like-btn" onclick="this.classList.toggle('liked')">❤️ Like</button>
-                <button class="post-action-btn" onclick="document.getElementById('comments-${post.id}').classList.toggle('active')">💬 Comment (${postComments.length})</button>
+                <button class="post-action-btn like-btn ${liked ? 'liked' : ''}" onclick="toggleLike(this,'${post.id}')">${liked ? '❤️ Liked' : '❤️ Like'}</button>
+                <button class="post-action-btn comment-count-btn" data-count="${postComments.length}" onclick="document.getElementById('comments-${post.id}').classList.toggle('active')">💬 Comment (${postComments.length})</button>
               </div>
               <div class="comments-section" id="comments-${post.id}">
-                <div class="comment-list">
-                  ${commentsHtml}
-                </div>
+                <div class="comment-list">${commentsHtml}</div>
                 <div class="comment-input-row">
                   <input type="text" id="comment-input-${post.id}" placeholder="Write a comment...">
                   <button class="btn btn-primary" onclick="addComment('${post.id}')">Reply</button>
@@ -906,55 +1254,46 @@
         }).join('');
       }
 
-      // ADMIN DELETE FEED (Fixed Logic)
-      document.getElementById('admin-delete-feed-btn').addEventListener('click', async () => {
-        if (!confirm("ADMIN: Are you sure you want to delete ALL posts and comments?")) return;
-        
-        const btn = document.getElementById('admin-delete-feed-btn');
-        btn.innerText = "Deleting...";
-        
-        // Delete all comments first
-        const { error: err1 } = await supabase.from('comments').delete().neq('id', '00000000-0000-0000-0000-000000000000');
-        // Then delete all posts
-        const { error: err2 } = await supabase.from('posts').delete().neq('id', '00000000-0000-0000-0000-000000000000');
-        
-        if (!err1 && !err2) {
-          showToast("Feed reset successfully!");
-          document.getElementById('post-feed').innerHTML = `<p style="text-align:center; color:var(--text-muted);">No posts yet. Be the first to share!</p>`;
-        } else {
-          showToast("Error deleting feed. Check SQL policies.", true);
-          console.error(err1, err2);
-        }
-        btn.innerText = "Delete Feed";
-      });
-
       window.addComment = async function(postId) {
         if (!currentUser) return;
         const input = document.getElementById(`comment-input-${postId}`);
         const content = input.value.trim();
         if (!content) return;
 
-        const { error } = await supabase.from('comments').insert([{ 
-          post_id: postId, 
-          user_id: currentUser.id, 
-          content 
-        }]);
+        try {
+          const { data, error } = await supabase.from('comments').insert([{
+            post_id: postId,
+            user_id: currentUser.id,
+            content
+          }]).select().single();
 
-        if (error) {
-          showToast("Failed to comment", true);
-        } else {
+          if (error || !data) {
+            showToast("Failed to comment", true);
+            return;
+          }
+
           const commentHtml = `
-            <div class="comment">
-              <div class="avatar">${state.profile.avatar || '🦊'}</div>
+            <div class="comment" id="comment-${data.id}">
+              <div class="avatar">${esc(state.profile.avatar || '🦊')}</div>
               <div class="comment-body">
-                <div class="name">${state.profile.name}</div>
-                <div class="text">${content}</div>
+                <div class="name">${esc(state.profile.name)}<button class="comment-delete" onclick="deleteComment('${data.id}','${postId}')" title="Delete">✕</button></div>
+                <div class="text">${esc(content)}</div>
               </div>
             </div>
           `;
           const list = document.querySelector(`#comments-${postId} .comment-list`);
           list.insertAdjacentHTML('beforeend', commentHtml);
           input.value = '';
+
+          const countBtn = document.querySelector(`#post-${postId} .comment-count-btn`);
+          if (countBtn) {
+            const n = (parseInt(countBtn.dataset.count || '0', 10) || 0) + 1;
+            countBtn.dataset.count = n;
+            countBtn.innerHTML = `💬 Comment (${n})`;
+          }
+        } catch (err) {
+          console.error(err);
+          showToast("Failed to comment. Check your connection.", true);
         }
       };
 
@@ -967,42 +1306,51 @@
         const btn = document.getElementById('post-btn');
         btn.innerText = "Posting..."; btn.disabled = true;
 
-        const { data, error } = await supabase.from('posts').insert([{ user_id: currentUser.id, content }]).select().single();
-        
-        if (error) {
-          showToast("Failed to post: " + error.message, true);
-        } else {
-          const date = new Date();
-          const timeStr = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-          
-          const newPostHtml = `
-            <div class="post" id="post-${data.id}">
-              <div class="post-header">
-                <div class="avatar">${state.profile.avatar}</div>
-                <div class="post-info">
-                  <div class="name">${state.profile.name}</div>
-                  <div class="time">${timeStr}</div>
+        try {
+          const { data, error } = await supabase.from('posts').insert([{ user_id: currentUser.id, content }]).select().single();
+
+          if (error) {
+            showToast("Failed to post: " + error.message, true);
+          } else if (data) {
+            const date = new Date();
+            const timeStr = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+
+            const newPostHtml = `
+              <div class="post" id="post-${data.id}">
+                <div class="post-header">
+                  <div class="avatar">${esc(state.profile.avatar || '🦊')}</div>
+                  <div class="post-info">
+                    <div class="name">${esc(state.profile.name)}</div>
+                    <div class="time">${timeStr}</div>
+                  </div>
+                  <button class="post-action-btn danger" onclick="deletePost('${data.id}')" title="Delete post">🗑️</button>
+                </div>
+                <div class="post-content">${esc(content)}</div>
+                <div class="post-actions">
+                  <button class="post-action-btn like-btn" onclick="toggleLike(this,'${data.id}')">❤️ Like</button>
+                  <button class="post-action-btn comment-count-btn" data-count="0" onclick="document.getElementById('comments-${data.id}').classList.toggle('active')">💬 Comment (0)</button>
+                </div>
+                <div class="comments-section" id="comments-${data.id}">
+                  <div class="comment-list"></div>
+                  <div class="comment-input-row">
+                    <input type="text" id="comment-input-${data.id}" placeholder="Write a comment...">
+                    <button class="btn btn-primary" onclick="addComment('${data.id}')">Reply</button>
+                  </div>
                 </div>
               </div>
-              <div class="post-content">${content}</div>
-              <div class="post-actions">
-                <button class="post-action-btn like-btn" onclick="this.classList.toggle('liked')">❤️ Like</button>
-                <button class="post-action-btn" onclick="document.getElementById('comments-${data.id}').classList.toggle('active')">💬 Comment (0)</button>
-              </div>
-              <div class="comments-section" id="comments-${data.id}">
-                <div class="comment-list"></div>
-                <div class="comment-input-row">
-                  <input type="text" id="comment-input-${data.id}" placeholder="Write a comment...">
-                  <button class="btn btn-primary" onclick="addComment('${data.id}')">Reply</button>
-                </div>
-              </div>
-            </div>
-          `;
-          document.getElementById('post-feed').insertAdjacentHTML('afterbegin', newPostHtml);
-          input.value = '';
-          showToast("Posted successfully!");
+            `;
+            document.getElementById('post-feed').insertAdjacentHTML('afterbegin', newPostHtml);
+            input.value = '';
+            showToast("Posted successfully!");
+          } else {
+            showToast("Failed to post. Please try again.", true);
+          }
+        } catch (err) {
+          console.error(err);
+          showToast("Failed to post. Check your connection.", true);
+        } finally {
+          btn.innerText = "Post"; btn.disabled = false;
         }
-        btn.innerText = "Post"; btn.disabled = false;
       });
 
       // TASKS
@@ -1011,7 +1359,7 @@
         list.innerHTML = state.tasks.map((t) => `
           <div class="task-item ${t.done ? 'completed' : ''}">
             <input type="checkbox" class="task-checkbox" data-id="${t.id}" ${t.done ? 'checked' : ''}>
-            <span>${t.text}</span>
+            <span>${esc(t.text)}</span>
             <button class="task-delete-btn" data-id="${t.id}">✕</button>
           </div>
         `).join('');
@@ -1028,8 +1376,11 @@
         renderTasks(); input.value = '';
 
         const { data, error } = await supabase.from('tasks').insert([{ user_id: currentUser.id, text, done: false }]).select().single();
-        if (!error) state.tasks = state.tasks.map(t => t.id === tempId ? data : t);
-        else state.tasks = state.tasks.filter(t => t.id !== tempId);
+        if (!error && data) state.tasks = state.tasks.map(t => t.id === tempId ? data : t);
+        else {
+          state.tasks = state.tasks.filter(t => t.id !== tempId);
+          showToast('Could not save task.', true);
+        }
         renderTasks();
       }
 
@@ -1086,32 +1437,32 @@
       window.switchScreen = function(screenId, navElement) {
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         document.getElementById(screenId).classList.add('active');
-        
-        if(navElement) {
-          document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-          navElement.classList.add('active');
-        }
-        
+
+        const desktopNav = document.querySelector(`.nav-item[data-target="${screenId}"]`);
+        document.querySelectorAll('.nav-item, .m-nav-item').forEach(n => n.classList.remove('active'));
+        if (desktopNav) desktopNav.classList.add('active');
+        if (navElement && navElement.classList.contains('m-nav-item')) navElement.classList.add('active');
+
         document.querySelectorAll('.m-nav-item').forEach(n => {
-          if(n.dataset.target === screenId) {
+          if (n.dataset.target === screenId) {
             n.classList.add('active');
             n.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-          } else {
-            n.classList.remove('active');
           }
         });
 
         if (window.innerWidth <= 768) {
-          if (screenId === 'dashboard-screen') {
-            mobileBackBtn.style.display = 'none';
-          } else {
-            mobileBackBtn.style.display = 'flex';
-          }
+          mobileBackBtn.style.display = screenId === 'dashboard-screen' ? 'none' : 'flex';
         }
+        if (screenId !== 'studio-screen') stopSpeech();
 
         if (screenId === 'social-screen') {
           loadAllUsers();
           loadSocialFeed();
+        }
+        if (screenId === 'dashboard-screen') loadLeaderboard();
+        if (screenId === 'music-screen' && !trendingLoaded) {
+          trendingLoaded = true;
+          loadTrending();
         }
       }
 
@@ -1119,10 +1470,36 @@
         switchScreen('dashboard-screen', document.querySelector('.nav-item'));
       });
 
+      // SIDEBAR COLLAPSE + NEW CHAT
+      document.getElementById('sidebar-toggle').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('collapsed');
+      });
+
+      function renderWelcome() {
+        document.getElementById('chat-inner').innerHTML = `
+          <div id="welcome-screen" style="text-align: center; margin-top: 10vh;">
+            <div style="font-size: 64px; margin-bottom: 20px;">✨</div>
+            <h1 style="font-size: 32px; margin-bottom: 10px;">How can I help you today?</h1>
+            <p style="font-size: 18px; opacity: 0.8;">Ask for code, generate images, or solve math.</p>
+            <p style="font-size: 13px; opacity: 0.6; margin-top: 10px;">Free AI • No login needed</p>
+          </div>`;
+      }
+
+      document.getElementById('new-chat-btn').addEventListener('click', () => {
+        state.chat.history = [];
+        state.chat.mode = 'text';
+        document.getElementById('mode-text-btn').classList.add('active');
+        document.getElementById('mode-image-btn').classList.remove('active');
+        document.getElementById('chat-input').placeholder = "Message Nova AI...";
+        renderWelcome();
+        switchScreen('studio-screen', document.querySelector('.nav-item[data-target="studio-screen"]'));
+      });
+
       // THEME SWITCHER
       function applyTheme(theme) {
         document.body.className = theme;
         localStorage.setItem("nova_theme", theme);
+        particleColor = getComputedStyle(document.body).getPropertyValue('--primary').trim() || '#10b981';
       }
 
       document.querySelectorAll('.theme-btn').forEach(btn => {
@@ -1134,15 +1511,17 @@
       });
 
       // AI STUDIO
-      function addMessageToUI(role, text, isImage = false, imageUrl = null) {
+      function addMessageToUI(role, text, isImage = false, imageUrl = null, imagePrompt = '') {
         const welcome = document.getElementById('welcome-screen');
         if (welcome) welcome.remove();
         const container = document.getElementById('chat-inner');
         const msgDiv = document.createElement('div');
         msgDiv.className = 'message';
-        const icon = role === 'user' ? state.profile.avatar : '✨';
+        const icon = role === 'user' ? esc(state.profile.avatar || '🦊') : '✨';
         let contentHtml = `<div class="msg-content">${formatMarkdown(text)}`;
-        if (isImage && imageUrl) contentHtml += `<br><img src="${imageUrl}" style="max-width:100%; border-radius:8px; margin-top:10px;">`;
+        if (isImage && imageUrl) {
+          contentHtml += `<br><img class="ai-image" src="${esc(imageUrl)}" data-prompt="${esc(imagePrompt || text)}" alt="AI generated image" onerror="handleImageError(this)" style="max-width:100%; border-radius:8px; margin-top:10px;">`;
+        }
         contentHtml += `</div>`;
         msgDiv.innerHTML = `<div class="msg-icon ${role}">${icon}</div>${contentHtml}`;
 
@@ -1167,23 +1546,31 @@
         }
         if (e.target.classList.contains('tts-btn')) {
           const btn = e.target;
-          const text = btn.dataset.text;
-          if (btn.dataset.audioId) {
-            const audio = document.getElementById(btn.dataset.audioId);
-            if (audio) {
-              if (audio.paused) { audio.play(); btn.innerHTML = '⏸️ Pause'; }
-              else { audio.pause(); btn.innerHTML = '▶️ Resume'; }
+          const text = btn.dataset.text || '';
+          if (!text || !('speechSynthesis' in window)) return;
+          if (activeSpeechBtn === btn && window.speechSynthesis.speaking) {
+            if (window.speechSynthesis.paused) {
+              window.speechSynthesis.resume();
+              btn.innerHTML = '⏸️ Pause';
+            } else {
+              window.speechSynthesis.pause();
+              btn.innerHTML = '▶️ Resume';
             }
             return;
           }
-          btn.innerHTML = '⏳ Generating...';
-          try {
-            const audioSource = await puter.ai.txt2speech(text);
-            const audioId = 'tts-' + Math.random().toString(36).substr(2, 9);
-            const audio = new Audio(audioSource.src || audioSource);
-            audio.id = audioId; btn.dataset.audioId = audioId;
-            audio.play().then(() => { btn.innerHTML = '⏸️ Pause'; audio.onended = () => { btn.innerHTML = '🔊 Listen'; }; });
-          } catch (err) { btn.innerHTML = '❌ Error'; }
+          stopSpeech();
+          activeSpeechBtn = btn;
+          btn.dataset.speaking = '1';
+          btn.innerHTML = '⏸️ Pause';
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.rate = 0.95;
+          utterance.pitch = 1;
+          utterance.onend = () => {
+            btn.innerHTML = '🔊 Listen';
+            btn.dataset.speaking = '0';
+            if (activeSpeechBtn === btn) activeSpeechBtn = null;
+          };
+          window.speechSynthesis.speak(utterance);
         }
       });
 
@@ -1193,7 +1580,7 @@
         const text = input.value.trim();
         if (!text) return;
 
-        input.value = ""; input.style.height = '50px';
+        input.value = ""; input.style.height = 'auto';
         addMessageToUI('user', text);
 
         state.chat.isGenerating = true; document.getElementById('send-btn').disabled = true;
@@ -1205,20 +1592,27 @@
 
         try {
           if (state.chat.mode === 'image') {
-            const imageElement = await puter.ai.txt2img(text);
+            const imageUrl = aiImageUrl(text);
             typingDiv.remove();
-            addMessageToUI('ai', `Here is the visual for: "${text}"`, true, imageElement.src);
+            addMessageToUI('ai', `Here is the visual for: "${text}"`, true, imageUrl, text);
           } else {
             state.chat.history.push({ role: 'user', content: text });
-            const response = await puter.ai.chat([{ role: "system", content: "You are Nova, an elite AI tutor." }, ...state.chat.history.slice(-6)]);
-            const replyText = extractText(response);
+            const replyText = await aiChat([
+              { role: 'system', content: 'You are Nova, a friendly AI tutor for CBSE Class 8 students. Explain simply and use examples.' },
+              ...state.chat.history.slice(-6)
+            ]);
             typingDiv.remove();
             addMessageToUI('ai', replyText);
             state.chat.history.push({ role: 'assistant', content: replyText });
           }
           addXP(5);
         } catch (err) {
-          typingDiv.remove(); addMessageToUI('ai', "❌ Error connecting to AI.");
+          console.error(err);
+          if (state.chat.mode === 'text' && state.chat.history.length && state.chat.history[state.chat.history.length - 1].role === 'user') {
+            state.chat.history.pop();
+          }
+          typingDiv.remove();
+          addMessageToUI('ai', "⚠️ AI is busy right now. Please try again in a few seconds.");
         } finally {
           state.chat.isGenerating = false; document.getElementById('send-btn').disabled = false;
         }
@@ -1226,6 +1620,10 @@
 
       document.getElementById('chat-input').addEventListener('keydown', (e) => {
         if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); document.getElementById('send-btn').click(); }
+      });
+      document.getElementById('chat-input').addEventListener('input', (e) => {
+        e.target.style.height = 'auto';
+        e.target.style.height = Math.min(e.target.scrollHeight, 160) + 'px';
       });
       
       document.getElementById('mode-text-btn').addEventListener('click', () => {
@@ -1242,23 +1640,40 @@
       const quizOutput = document.getElementById('quiz-output');
       document.getElementById('generate-quiz-btn').addEventListener('click', async () => {
         const subject = document.getElementById('quiz-subject').value;
+        const difficulty = document.getElementById('quiz-difficulty').value;
         const topic = document.getElementById('quiz-topic').value.trim() || subject;
         const btn = document.getElementById('generate-quiz-btn');
         btn.innerText = "Generating..."; btn.disabled = true;
         quizOutput.innerHTML = `<div class="typing-dots" style="text-align:center;"><span></span><span></span><span></span></div>`;
         try {
-          const prompt = `Generate a 5-question multiple choice quiz for CBSE Class 8 ${subject} on "${topic}". Return ONLY JSON array: [{"question": "...", "options": ["...", "..."], "answer": "..."}]. No markdown.`;
-          const response = await puter.ai.chat(prompt);
-          let text = extractText(response);
-          if (text.includes('```')) text = text.replace(/```json/g, '').replace(/```/g, '').trim();
-          const questions = JSON.parse(text.match(/\[[\s\S]*\]/)[0]);
-          
+          const prompt = `Generate a ${difficulty} 5-question multiple choice quiz for CBSE Class 8 ${subject} on "${topic}". Return ONLY a JSON array like: [{"question":"...","options":["...","...","...","..."],"answerIndex":0,"explanation":"..."}]. No markdown, no extra text.`;
+          const parsed = await aiJSON(prompt);
+          const questions = asArray(parsed, ['questions', 'quiz', 'items'])
+            .filter(q => q && q.question && Array.isArray(q.options));
+          if (!questions.length) throw new Error('No quiz questions');
+          questions.forEach(q => {
+            const numeric = Number(q.answerIndex);
+            if (Number.isInteger(numeric) && numeric >= 0 && numeric < q.options.length) {
+              q.answerIndex = numeric;
+              return;
+            }
+            const answer = String(q.answer ?? '').trim();
+            const letterIndex = 'ABCD'.indexOf(answer.toUpperCase());
+            if (answer.length === 1 && letterIndex !== -1 && letterIndex < q.options.length) {
+              q.answerIndex = letterIndex;
+              return;
+            }
+            const found = (q.options || []).findIndex(o => String(o).trim() === answer);
+            q.answerIndex = found >= 0 ? found : 0;
+          });
+
           quizOutput.innerHTML = questions.map((q, i) => `
             <div class="question-card" id="q-card-${i}">
-              <div style="font-weight: 600; margin-bottom: 10px;">${i+1}. ${q.question}</div>
+              <div style="font-weight: 600; margin-bottom: 10px;">${i + 1}. ${esc(q.question)}</div>
               <div class="options-grid">
-                ${q.options.map(opt => `<label style="display:flex; align-items:center; gap:10px; padding:10px; border:1px solid var(--glass-border); border-radius:8px; cursor:pointer; margin-bottom:5px;"><input type="radio" name="q${i}" value="${opt}"> ${opt}</label>`).join('')}
+                ${(q.options || []).map((opt, oi) => `<label style="display:flex; align-items:center; gap:10px; padding:10px; border:1px solid var(--glass-border); border-radius:8px; cursor:pointer; margin-bottom:5px;"><input type="radio" name="q${i}" value="${oi}"> ${esc(opt)}</label>`).join('')}
               </div>
+              <div class="quiz-feedback" id="q-feedback-${i}" style="display:none; margin-top:10px; font-size:14px;"></div>
             </div>
           `).join('') + `<button class="btn btn-primary" id="submit-quiz-btn" style="width:100%; margin-top:20px;">Submit Answers</button>`;
 
@@ -1266,14 +1681,46 @@
             let score = 0;
             questions.forEach((q, i) => {
               const selected = document.querySelector(`input[name="q${i}"]:checked`);
-              if (selected && selected.value === q.answer) score++;
+              const feedback = document.getElementById(`q-feedback-${i}`);
+              const correct = selected && Number(selected.value) === q.answerIndex;
+              if (correct) score++;
+              if (feedback) {
+                feedback.style.display = 'block';
+                feedback.innerHTML = correct
+                  ? `<span style="color:#10b981; font-weight:700;">✅ Correct!</span> ${esc(q.explanation || '')}`
+                  : `<span style="color:#ef4444; font-weight:700;">❌ Correct answer: ${esc((q.options || [])[q.answerIndex] || '')}</span> ${esc(q.explanation || '')}`;
+              }
             });
             showToast(`You scored ${score}/${questions.length}!`);
             document.getElementById('submit-quiz-btn').remove();
             if (score > 2) addXP(20);
           });
-        } catch (err) { quizOutput.innerHTML = `<p style="color:red;">Error generating quiz.</p>`; } 
-        finally { btn.innerText = "🎯 Generate Quiz"; btn.disabled = false; }
+        } catch (err) {
+          console.error(err);
+          quizOutput.innerHTML = `<p style="color:red;">AI is busy. Please try again in a few seconds.</p>`;
+        } finally {
+          btn.innerText = "🎯 Quiz"; btn.disabled = false;
+        }
+      });
+
+      // WORKSHEET
+      document.getElementById('generate-worksheet-btn').addEventListener('click', async () => {
+        const subject = document.getElementById('quiz-subject').value;
+        const difficulty = document.getElementById('quiz-difficulty').value;
+        const topic = document.getElementById('quiz-topic').value.trim() || subject;
+        const btn = document.getElementById('generate-worksheet-btn');
+        btn.innerText = "Generating..."; btn.disabled = true;
+        quizOutput.innerHTML = `<div class="typing-dots" style="text-align:center;"><span></span><span></span><span></span></div>`;
+        try {
+          const prompt = `Create a printable ${difficulty} worksheet for CBSE Class 8 ${subject} on "${topic}". Include 8 questions (mix of short answer and solve) and an answer key at the end. Use simple plain text with numbered questions.`;
+          const text = await aiChat([{ role: 'user', content: prompt }]);
+          quizOutput.innerHTML = `<div class="worksheet">${formatMarkdown(text)}</div><button class="btn btn-secondary" style="margin-top:15px;" onclick="window.print()">🖨️ Print Worksheet</button>`;
+        } catch (err) {
+          console.error(err);
+          quizOutput.innerHTML = `<p style="color:red;">AI is busy. Please try again in a few seconds.</p>`;
+        } finally {
+          btn.innerText = "📄 Worksheet"; btn.disabled = false;
+        }
       });
 
       // PLANNER
@@ -1288,7 +1735,7 @@
           html += `<div class="planner-header" style="background:var(--glass-bg); color:var(--text-main); padding:12px; font-size:12px;">${slot}</div>`;
           days.forEach(day => {
             const cellTasks = (state.planner[day] && state.planner[day][slot]) ? state.planner[day][slot] : [];
-            let taskHtml = cellTasks.map((task) => `<div class="planner-task">${task.task_text} <button class="plan-delete-btn" data-id="${task.id}">✕</button></div>`).join('');
+            let taskHtml = cellTasks.map((task) => `<div class="planner-task">${esc(task.task_text)} <button class="plan-delete-btn" data-id="${task.id}">✕</button></div>`).join('');
             html += `<div class="planner-cell" data-day="${day}" data-slot="${slot}">${taskHtml}</div>`;
           });
         });
@@ -1314,6 +1761,7 @@
         }
         if (e.target.classList.contains('plan-delete-btn')) {
           e.stopPropagation();
+          if (!currentUser) return;
           const id = e.target.dataset.id;
           await supabase.from('planner').delete().eq('id', id);
           const { data: plannerRows } = await supabase.from('planner').select('*').eq('user_id', currentUser.id);
@@ -1337,13 +1785,14 @@
           const res = await fetch(`https://itunes.apple.com/search?term=motivational+hindi&entity=song&limit=6&country=IN`);
           const data = await res.json();
           
-          if(data.results && data.results.length > 0) {
-            grid.innerHTML = data.results.map(t => `
+          const tracks = (data.results || []).filter(t => t.previewUrl);
+          if (tracks.length) {
+            grid.innerHTML = tracks.map(t => `
               <div class="music-card">
-                <img src="${t.artworkUrl100.replace('100x100bb', '400x400bb')}">
-                <h4 style="font-size:14px; margin:5px 0;">${t.trackName}</h4>
-                <p style="font-size:12px; color:var(--text-muted);">${t.artistName}</p>
-                <audio controls src="${t.previewUrl}"></audio>
+                <img src="${esc((t.artworkUrl100 || '').replace('100x100bb', '400x400bb'))}" alt="">
+                <h4 style="font-size:14px; margin:5px 0;">${esc(t.trackName || 'Unknown')}</h4>
+                <p style="font-size:12px; color:var(--text-muted);">${esc(t.artistName || '')}</p>
+                <audio controls src="${esc(t.previewUrl)}"></audio>
               </div>
             `).join('');
           } else {
@@ -1372,13 +1821,14 @@
           const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=12&country=IN`);
           const data = await res.json();
           
-          if (data.results && data.results.length > 0) {
-            grid.innerHTML = data.results.map(t => `
+          const tracks = (data.results || []).filter(t => t.previewUrl);
+          if (tracks.length) {
+            grid.innerHTML = tracks.map(t => `
               <div class="music-card">
-                <img src="${t.artworkUrl100.replace('100x100bb', '400x400bb')}">
-                <h4 style="font-size:14px; margin:5px 0;">${t.trackName}</h4>
-                <p style="font-size:12px; color:var(--text-muted);">${t.artistName}</p>
-                <audio controls src="${t.previewUrl}"></audio>
+                <img src="${esc((t.artworkUrl100 || '').replace('100x100bb', '400x400bb'))}" alt="">
+                <h4 style="font-size:14px; margin:5px 0;">${esc(t.trackName || 'Unknown')}</h4>
+                <p style="font-size:12px; color:var(--text-muted);">${esc(t.artistName || '')}</p>
+                <audio controls src="${esc(t.previewUrl)}"></audio>
               </div>
             `).join('');
           } else {
@@ -1415,19 +1865,26 @@
         const topic = document.getElementById('flashcard-topic').value.trim();
         if (!topic) return;
         const grid = document.getElementById('flashcard-grid');
-        grid.innerHTML = "<p>Generating...</p>";
+        grid.innerHTML = '<p class="empty-note">Generating...</p>';
         try {
-          const response = await puter.ai.chat(`Create 4 flashcards for "${topic}". Return ONLY JSON: [{"q":"...","a":"..."}]`);
-          let text = extractText(response).replace(/```json/g, '').replace(/```/g, '').trim();
-          const cards = JSON.parse(text.match(/\[[\s\S]*\]/)[0]);
-          grid.innerHTML = cards.map(c => `<div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">${c.q}</div><div class="flashcard-back">${c.a}</div></div></div>`).join('');
+          const parsed = await aiJSON(`Create 4 study flashcards for "${topic}". Return ONLY a JSON array like: [{"q":"...","a":"..."}]. No markdown.`);
+          const cards = asArray(parsed, ['cards', 'flashcards', 'items'])
+            .filter(c => c && c.q && c.a);
+          if (!cards.length) throw new Error('No flashcards');
+          grid.innerHTML = cards.map(c => `<div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">${esc(c.q)}</div><div class="flashcard-back">${esc(c.a)}</div></div></div>`).join('');
           document.querySelectorAll('.flashcard').forEach(fc => fc.addEventListener('click', () => fc.classList.toggle('flipped')));
-        } catch (e) { grid.innerHTML = "<p>Error.</p>"; }
+        } catch (e) {
+          console.error(e);
+          grid.innerHTML = '<p class="empty-note">AI is busy. Please try again in a few seconds.</p>';
+        }
       });
 
       // INIT
-      renderSyllabus(); loadTrending(); 
+      renderSyllabus();
+      updateStreak();
+      loadLeaderboard();
       if (state.theme) document.body.className = state.theme;
+      particleColor = getComputedStyle(document.body).getPropertyValue('--primary').trim() || '#10b981';
 
       // Background Animation
       const canvas = document.getElementById('nanobot-canvas');
@@ -1435,13 +1892,15 @@
       let particles = [];
       function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
       window.addEventListener('resize', resize); resize();
-      for(let i=0; i<50; i++) particles.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, vx: (Math.random()-0.5)*0.5, vy: (Math.random()-0.5)*0.5, s: Math.random()*2+1 });
+      const particleCount = window.innerWidth < 768 ? 28 : 50;
+      for(let i=0; i<particleCount; i++) particles.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, vx: (Math.random()-0.5)*0.5, vy: (Math.random()-0.5)*0.5, s: Math.random()*2+1 });
       function animate() {
+        if (document.hidden) { requestAnimationFrame(animate); return; }
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = particleColor;
         particles.forEach(p => {
           p.x += p.vx; p.y += p.vy;
           if(p.x<0||p.x>canvas.width) p.vx*=-1; if(p.y<0||p.y>canvas.height) p.vy*=-1;
-          ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--primary').trim();
           ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, Math.PI*2); ctx.fill();
         });
         requestAnimationFrame(animate);
