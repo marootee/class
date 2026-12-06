@@ -47,24 +47,32 @@
 
     /* Christmas: pine green + snow white, with warm gold and berry red accents. */
     body.theme-christmas {
-      --bg-base: #08170f;
-      --bg-overlay: radial-gradient(circle at 8% 6%, rgba(255, 71, 87, 0.38), transparent 40%),
-                     radial-gradient(circle at 90% 12%, rgba(255, 170, 0, 0.30), transparent 44%),
-                     radial-gradient(circle at 50% 110%, rgba(46, 213, 115, 0.26), transparent 55%),
-                     radial-gradient(circle at 72% 82%, rgba(84, 160, 255, 0.14), transparent 45%),
-                     linear-gradient(160deg, #0c2416, #050f09);
-      --glass-bg: rgba(16, 38, 26, 0.88);
-      --glass-border: rgba(244, 201, 93, 0.34);
-      --glass-hover: rgba(26, 55, 38, 0.96);
+      --bg-base: #0a1a33;
+      --bg-overlay: radial-gradient(circle at 12% 9%, #fff6d8 0, #fff6d8 28px, rgba(255, 246, 216, 0.35) 52px, transparent 105px),
+                     radial-gradient(circle at 88% 8%, rgba(255, 71, 87, 0.28), transparent 42%),
+                     radial-gradient(ellipse 62% 24% at 12% 110%, rgba(255, 255, 255, 0.96), transparent 70%),
+                     radial-gradient(ellipse 58% 22% at 88% 110%, rgba(255, 255, 255, 0.92), transparent 70%),
+                     linear-gradient(180deg, #12315e 0%, #0a1a33 55%, #16283f 100%);
+      --glass-bg: rgba(10, 28, 54, 0.88);
+      --glass-border: rgba(244, 201, 93, 0.40);
+      --glass-hover: rgba(18, 44, 82, 0.96);
       --primary: #e63946;
       --primary-hover: #c92a36;
       --text-main: #fff9ec;
-      --text-muted: #e6d7ae;
+      --text-muted: #bcd3f5;
       --border-width: 1px;
-      --shadow: 0 10px 34px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(244, 201, 93, 0.05);
+      --shadow: 0 10px 34px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(244, 201, 93, 0.06);
     }
     body.theme-christmas .dash-header { color: #f4c95d; }
     body.theme-christmas .dash-header::after { content: ' 🎄'; }
+    .xmas-banner { display: none; font-family: 'Caveat', cursive; font-size: 58px; line-height: 1.05; color: #ffffff; text-shadow: 0 0 22px rgba(255, 71, 87, 0.8), 3px 3px 0 #c92a36, 0 6px 18px rgba(0, 0, 0, 0.45); margin: 4px 0 2px; }
+    body.theme-christmas .xmas-banner { display: block; }
+    @media (max-width: 768px) { .xmas-banner { font-size: 42px; } }
+    #xmas-scene { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1; display: none; pointer-events: none; font-size: 46px; line-height: 1; }
+    body.theme-christmas #xmas-scene { display: block; }
+    #xmas-scene .sc-left { position: absolute; left: 12px; bottom: 4px; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5)); }
+    #xmas-scene .sc-right { position: absolute; right: 12px; bottom: 4px; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5)); }
+    @media (max-width: 768px) { #xmas-scene { font-size: 28px; } }
     body.theme-christmas .stat-value { color: #f4c95d; }
     body.theme-christmas .sidebar-header span { color: #f4c95d; }
     body.theme-christmas .sidebar-header > div::after { content: ' 🎅'; font-size: 15px; }
@@ -163,6 +171,15 @@
     #toast-container { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 10005; display: flex; flex-direction: column; gap: 10px; pointer-events: none; width: 90%; max-width: 400px; }
     .toast { background: #10b981; color: #ffffff; padding: 16px 20px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); font-weight: 700; font-size: 15px; animation: slideUpToast 0.3s ease forwards; display: flex; align-items: center; gap: 10px; border: 2px solid #ffffff; pointer-events: auto; text-align: center; justify-content: center; }
     .toast.error { background: #ef4444; }
+    #wa-notif-wrap { position: fixed; top: 16px; right: 16px; z-index: 12000; display: flex; flex-direction: column; gap: 10px; width: min(340px, calc(100vw - 32px)); pointer-events: none; }
+    .wa-notif { pointer-events: auto; display: flex; gap: 12px; align-items: flex-start; background: #111b21; color: #e9edef; border: 1px solid rgba(37, 211, 102, .45); border-left: 5px solid #25d366; border-radius: 14px; padding: 13px 14px; box-shadow: 0 14px 36px rgba(0, 0, 0, .55); cursor: pointer; animation: waSlide .3s ease forwards; }
+    @keyframes waSlide { from { transform: translateX(110%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    .wa-notif .avatar { width: 42px; height: 42px; font-size: 22px; flex-shrink: 0; background: #00a884; }
+    .wa-notif .wa-body { flex: 1; min-width: 0; }
+    .wa-notif .wa-name { font-weight: 800; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    .wa-notif .wa-time { color: #8696a0; font-weight: 500; font-size: 11px; flex-shrink: 0; }
+    .wa-notif .wa-text { color: #aebac1; font-size: 13px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wa-notif .wa-app { color: #25d366; font-size: 11px; font-weight: 700; margin-top: 3px; }
     @keyframes slideUpToast { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
     /* ==========================================================================
@@ -513,7 +530,9 @@
   <canvas id="nanobot-canvas"></canvas>
   <div id="snow-layer" aria-hidden="true"></div>
   <div id="xmas-lights" aria-hidden="true"></div>
+  <div id="xmas-scene" aria-hidden="true"><span class="sc-left">🌲🌲🎅</span><span class="sc-right">🦌🎁🌲</span></div>
   <div id="toast-container"></div>
+  <div id="wa-notif-wrap"></div>
 
   <!-- SIDEBAR (Desktop Only) -->
   <aside id="sidebar" class="glass">
@@ -557,6 +576,7 @@
   <main id="main-content">
     <!-- DASHBOARD -->
     <div id="dashboard-screen" class="screen active">
+      <div class="xmas-banner">✨ Merry Christmas ✨</div>
       <h1 class="dash-header" style="margin-top: 15px;">Welcome, <span id="dash-name">Student</span>!</h1>
       <div class="stat-card glass" style="margin-bottom: 20px; text-align: center; font-style: italic; font-size: 16px;">
         "The beautiful thing about learning is that no one can take it away from you."
@@ -592,7 +612,10 @@
     <!-- SOCIAL HUB -->
     <div id="social-screen" class="screen glass">
       <div class="social-container">
-        <h1 style="font-size: 24px; margin-bottom: 20px; margin-top: 10px;">🌐 Student Community</h1>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px; margin-top:10px;">
+          <h1 style="font-size: 24px;">🌐 Student Community</h1>
+          <button class="btn btn-secondary" id="notif-btn" type="button">🔔 Notify Me</button>
+        </div>
         
         <!-- Users Section -->
         <div class="users-section">
@@ -656,6 +679,12 @@
         <select id="quiz-subject">
           <option value="Mathematics">Mathematics</option>
           <option value="Science">Science</option>
+          <option value="Social Science">Social Science</option>
+          <option value="English">English</option>
+          <option value="Hindi">Hindi</option>
+          <option value="Sanskrit">Sanskrit</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="General Knowledge">General Knowledge</option>
         </select>
         <select id="quiz-difficulty">
           <option value="Easy">Easy</option>
@@ -1153,13 +1182,52 @@
         });
       }
 
+      // WhatsApp-style notification for brand-new posts.
+      const seenPostIds = new Set();
+      function openSocialFromNotif() {
+        switchScreen('social-screen', document.querySelector('.nav-item[data-target="social-screen"]'));
+        loadSocialFeed();
+      }
+      async function showPostNotification(post) {
+        let author = { name: 'A student', avatar: '👤' };
+        try {
+          const { data } = await supabase.from('profiles').select('*').eq('id', post.user_id).single();
+          if (data) author = data;
+        } catch (err) { }
+        const snippet = String(post.content || 'Shared a new post').trim().slice(0, 90);
+        const wrap = document.getElementById('wa-notif-wrap');
+        if (wrap) {
+          const card = document.createElement('div');
+          card.className = 'wa-notif';
+          card.innerHTML = `<div class="avatar">${esc(author.avatar || '👤')}</div><div class="wa-body"><div class="wa-name"><span>${esc(author.name || 'Student')}</span><span class="wa-time">now</span></div><div class="wa-text">New post: ${esc(snippet)}</div><div class="wa-app">NOVA • tap to open</div></div>`;
+          card.addEventListener('click', () => { card.remove(); openSocialFromNotif(); });
+          wrap.prepend(card);
+          setTimeout(() => { card.style.opacity = '0'; card.style.transition = 'opacity .3s'; setTimeout(() => card.remove(), 320); }, 6000);
+        }
+        if ('Notification' in window && Notification.permission === 'granted' && (document.hidden || !document.hasFocus())) {
+          try {
+            const n = new Notification(`💬 ${author.name || 'Student'} posted`, { body: snippet, tag: 'nova-post-' + post.id });
+            n.onclick = () => { window.focus(); openSocialFromNotif(); n.close(); };
+          } catch (err) { }
+        }
+      }
+
       function initRealtimeFeed() {
         if (feedChannel) return;
         const refresh = () => {
           if (document.getElementById('social-screen').classList.contains('active')) loadSocialFeed();
         };
+        const onPostChange = async (payload) => {
+          const socialActive = document.getElementById('social-screen').classList.contains('active');
+          if (payload.eventType === 'INSERT' && payload.new && payload.new.id && !seenPostIds.has(payload.new.id)) {
+            seenPostIds.add(payload.new.id);
+            const isMine = currentUser && payload.new.user_id === currentUser.id;
+            if (!isMine && !socialActive) showPostNotification(payload.new);
+          }
+          refresh();
+        };
         feedChannel = supabase.channel('feed-changes')
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, refresh)
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, onPostChange)
           .on('postgres_changes', { event: '*', schema: 'public', table: 'comments' }, refresh)
           .subscribe();
       }
@@ -1385,6 +1453,22 @@
           showToast("Failed to comment. Check your connection.", true);
         }
       };
+
+      const notifBtn = document.getElementById('notif-btn');
+      function syncNotifBtn() {
+        if (!notifBtn) return;
+        if (!('Notification' in window)) { notifBtn.textContent = '🔕 Not supported'; notifBtn.disabled = true; return; }
+        notifBtn.textContent = Notification.permission === 'granted' ? '🔔 Notifications ON' : '🔔 Notify Me';
+      }
+      if (notifBtn) {
+        notifBtn.addEventListener('click', async () => {
+          if (!('Notification' in window)) { showToast('This browser does not support notifications.', true); return; }
+          const result = await Notification.requestPermission();
+          syncNotifBtn();
+          showToast(result === 'granted' ? 'Notifications ON! New posts will alert you like WhatsApp.' : 'Notifications blocked. Allow them in browser settings.', result !== 'granted');
+        });
+      }
+      syncNotifBtn();
 
       document.getElementById('post-btn').addEventListener('click', async () => {
         if (!currentUser) return;
